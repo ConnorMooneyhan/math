@@ -1,0 +1,172 @@
+\documentclass[12pt]{article}
+\usepackage{amsfonts,amsthm,amsmath,amssymb,mathtools}
+\usepackage{mathrsfs}
+\usepackage{enumitem}
+\usepackage{tikz-cd}
+\usepackage{geometry}
+\usepackage{graphicx}
+\IfFileExists{mlmodern.sty}{
+    \usepackage{mlmodern}
+}{}
+
+\geometry{letterpaper, portrait, margin=1in}
+
+\setcounter{section}{0}
+
+\renewcommand{\thesection}{\S\arabic{section}}
+\renewcommand{\thesubsection}{\arabic{section}}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\ind}{ind}
+
+\newtheorem{thm}{Theorem}
+\newenvironment{theorem}[1]{
+	\renewcommand{\thethm}{#1}
+	\begin{thm}
+		}{\end{thm}}
+
+\newtheorem{lma}{Lemma}
+\newenvironment{lemma}[1]{
+	\renewcommand{\thelma}{#1}
+	\begin{lma}
+		}{\end{lma}}
+
+\theoremstyle{definition}
+\newtheorem{ex}{Problem}
+\newenvironment{exercise}[1]{
+	\renewcommand{\theex}{#1}
+	\begin{ex}
+		}{\end{ex}}
+
+
+\title{Functional Analysis --- Homework 10}
+\author{Connor Mooneyhan}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+In the problems below, $X, Y$ are Banach spaces.
+
+\begin{ex}
+	Show that if $K : X \to X$ is compact, then \begin{equation*}
+		\dim\coker(\id - K) \leq \dim\ker(\id - K).
+	\end{equation*}
+	\textit{Hint:} Assume that the opposite inequality holds.
+	Use the Fredholm alternative for compact operators to show that this leads to a contradiction.
+\end{ex}
+\begin{proof}
+  Assume that $\dim\coker(\id - K) > \dim\ker(\id - K)$.
+  We know that $\id$ is Fredholm since $\dim\ker\id = \dim\coker\id = 0$.
+  Then $\id - K$ is Fredholm, and the Fredholm alternative tells us that for any $\lambda \neq 0$, either $(\id - K)x = \lambda x$ has a nonzero solution $x$, or $(\id - K) - \lambda$ is invertible.
+\end{proof}
+
+\begin{ex}
+	Use the previous problem to prove the other implication of Atkinson's theorem: if $T : X \to Y$ is bounded and there are $S_1, S_2 : Y \to X$ bounded linear such that $TS_1 - \id$ and $S_2T - \id$ are compact, then $T$ is Fredholm.
+\end{ex}
+\begin{proof}
+  Taking $K_1 = -(TS_1 - \id)$ (which is still compact), we have $\id - K_1 = TS_1$, so Problem 1 tells us that \begin{equation*}
+    \dim\coker(TS_1) \leq \dim\ker(TS_1).
+  \end{equation*}
+  Similarly, taking $K_2 = -(S_2T - \id)$, we get \begin{equation*}
+    \dim\coker(S_2T) \leq \dim\ker(S_2T).
+  \end{equation*}
+  Also, both $TS_1$ and $S_2T$ are Fredholm.
+  In particular, since $\ker(T) \subseteq \ker(S_2T)$, so $\dim\ker(T) \leq \dim\ker(S_2T) < \infty$.
+\end{proof}
+
+\begin{ex}
+	Let $V_1, \dots, V_n$ be finite-dimensional vector spaces, and let \begin{equation*}
+		\begin{tikzcd}
+			0 \arrow[r, "f_0"] & V_1 \arrow[r, "f_1"] & V_2 \arrow[r, "f_2"] & \cdots \arrow[r, "f_{n-1}"] & V_n \arrow[r, "f_n"] & 0
+		\end{tikzcd}
+	\end{equation*}
+	be a sequence of linear maps which is exact, i.e., $\im(f_{i-1}) = \ker(f_i)$ for all $1 \leq i \leq n$.
+	Show that \begin{equation*}
+		\sum_{i=1}^n (-1)^i \dim V_i = 0.
+	\end{equation*}
+	\textit{Hint:} Apply the rank-nullity theorem to each $f_i$, and use exactness to rewrite $\dim\ker(f_i)$.
+\end{ex}
+\begin{proof}
+  First, $f_1$ is injective since $\ker f_1 = \im f_0 = \lbrace 0 \rbrace$, so \begin{equation*}
+    \dim\ker f_2 = \dim\im f_1 = \dim V_1 - \dim\ker f_1 = \dim V_1 - 0 = \dim V_1.
+  \end{equation*}
+  Also, \begin{equation*}
+    \dim\ker f_3 = \dim\im f_2 = \dim V_2 - \dim\ker f_2 = \dim V_2 - \dim V_1.
+  \end{equation*}
+  We've got a couple base cases for an induction argument here.
+  Namely, suppose that $\dim\ker f_m = (-1)^{m-1}\sum_{i=1}^{m-1} (-1)^i \dim V_i$ for some $i > 0$.
+  Then \begin{align*}
+    \dim\ker f_{m+1} & = \dim\im f_m \\
+                     & = \dim V_m - \dim\ker f_m \\
+                     & = \dim V_m - (-1)^{m-1}\sum_{i=1}^{m-1} (-1)^i \dim V_i \\
+                     & = \dim V_m + (-1)^{m}\sum_{i=1}^{m-1} (-1)^i \dim V_i \\
+                     & = (-1)^m(-1)^m\dim V_m + (-1)^{m}\sum_{i=1}^{m-1} (-1)^i \dim V_i \\
+                     & = (-1)^m\left((-1)^m\dim V_m + \sum_{i=1}^{m-1} (-1)^i \dim V_i\right) \\
+                     & = (-1)^{m}\sum_{i=1}^{m} (-1)^i \dim V_i
+  \end{align*}
+  as desired.
+  Since $f_n \equiv 0$, \begin{equation*}
+    \dim V_n = \dim\ker f_n = (-1)^{n-1}\sum_{i=1}^{n-1} (-1)^i \dim V_i,
+  \end{equation*}
+  so \begin{align*}
+    0 & = -\dim V_n + (-1)^{n-1}\sum_{i=1}^{n-1} (-1)^i \dim V_i \\
+      & = (-1)^{n-1}(-1)^{n}\dim V_n + (-1)^{n-1}\sum_{i=1}^{n-1} (-1)^i \dim V_i \\
+      & = (-1)^{n-1}\left((-1)^{n}\dim V_n + \sum_{i=1}^{n-1} (-1)^i \dim V_i\right) \\
+      & = (-1)^{n-1}\sum_{i=1}^{n} (-1)^i \dim V_i.
+  \end{align*}
+  Thus, multiplying by $(-1)^{n-1}$ on both sides, we get \begin{equation*}
+    0 = \sum_{i=1}^n(-1)^i \dim V_i
+  \end{equation*}
+  as desired.
+\end{proof}
+
+\begin{ex}
+	Let $C^1[0, 1]$ be the space of continuously differentiable functions with the norm \begin{equation*}
+		\|f\|_{C^1} \coloneqq \sup_{x \in [0, 1]} |f(x)| + \sup_{x \in [0, 1]} |f'(x)|.
+	\end{equation*}
+	Consider the derivative operator $Df = f'$ on each of the following domains, all subspaces of $C^1[0, 1]$, and codomain $C^0[0, 1]$:
+	\begin{enumerate}[label=(\alph*)]
+		\item $X_a = \lbrace f \in C^1[0, 1] : f(0) = 0 \rbrace$,
+		\item $X_b = \lbrace f \in C^1[0, 1] : f(0) = f(1) = 0 \rbrace$.
+	\end{enumerate}
+	In each case, find the kernel and the image of $D$, and compute its Fredholm index.
+\end{ex}
+\begin{proof}\
+	\begin{enumerate}[label=(\alph*)]
+    \item Only constant maps have a derivative of 0, and the only constant maps $f$ for which $f(0) = 0$ are $f \equiv 0$, so $\ker D = \lbrace 0 \rbrace$.
+      The image, on the other hand, is all of $C^0[0,1]$ since any $g \in C^0[0,1]$ has an antiderivative $f$, and $f - f(0) \in X_a$ while $D(f - f(0)) = Df = g$.
+      Thus $\dim\ker D = 0$ and $\dim\coker D = 0$, so $\ind D = 0$.
+		\item As above, elements of the kernel must be constant and thus must be constant at 0, so $\ker D = \lbrace 0 \rbrace$.
+      For the image, we cannot use the same trick as above since if $f(0) \neq f(1)$, we cannot add a constant to make both equal to 0.
+      We can do it if $f(0) = f(1)$, however.
+      In particular, if $g$ has an antiderivative $f$ such that $f(0) = f(1)$, then $f - f(0) \in X_b$ and $D(f - f(0)) = g$.
+      In fact, $g$ has antiderivative $f$ such that $f(0) = f(1)$ if and only if \textit{every} antiderivative of $g$ has that property, since its antiderivatives differ only by constant functions.
+      Therefore, $\im D = \lbrace g \in C^0[0,1] : \text{if $Df = g$, then $f(0) = f(1)$}\rbrace$.
+
+      Let $f \in C^1[0,1]$ be an antiderivative of $h \in C^0[0,1]$ such that $f(0) \neq f(1)$, and let $g(x) = (f(1)-f(0))x$.
+      Then $(f - g)(0) = f(0) - 0 = f(0)$, and $(f-g)(1) = f(1) - (f(1) - f(0)) = f(0)$.
+      Thus $(f-g)(0) = (f-g)(1)$, so $D(f - g) \in \im D|_{A_b}$.
+      Fortunately, $D(f-g) = Df - Dg = h - (f(1) - f(0))$, so $h$ is only a constant function away from being in $\im D|_{X_b}$.
+      Thus \begin{equation*}
+        \coker D|_{X_b} = \lbrace c + \im D|_{X_b} : c \text{ is a constant function} \rbrace,
+      \end{equation*}
+      making it clear that $\dim\coker D|_{X_b} = 1$, so $\ind D|_{X_b} = -1$.
+      % I obviously don't have intuition about how large or small this set is, and it seems tough to derive directly, but we know that $D$ is injective on $X_b$, so we must have $\dim\im D = \dim X_b$.
+	\end{enumerate}
+\end{proof}
+
+\begin{ex}
+	Let $\varphi \in C^0[0, 1]$, and consider the multiplication operator \begin{equation*}
+		M_\varphi : C^0[0, 1] \to C^0[0, 1], \hspace{2em} M_\varphi f = \varphi f,
+	\end{equation*}
+	where $C^0[0, 1]$ has the supremum norm.
+	Show that $M_\varphi$ is Fredholm if and only if $\varphi$ has no zeros.
+\end{ex}
+\begin{proof}
+
+\end{proof}
+
+\end{document}

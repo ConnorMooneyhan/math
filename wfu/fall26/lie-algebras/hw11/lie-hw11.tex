@@ -1,0 +1,115 @@
+\documentclass[12pt]{article}
+\usepackage{amsfonts,amsthm,amsmath,amssymb,mathtools}
+\usepackage{mathrsfs}
+\usepackage{enumitem}
+\usepackage{tikz-cd}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{mlmodern}
+
+\geometry{letterpaper, portrait, margin=1in}
+
+\setcounter{section}{0}
+
+\renewcommand{\thesection}{\S\arabic{section}}
+\renewcommand{\thesubsection}{\arabic{section}}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\gl}{\mathfrak{gl}}
+\newcommand{\so}{\mathfrak{so}}
+\renewcommand{\sl}{\mathfrak{sl}}
+\renewcommand{\th}{^\mathrm{th}}
+
+\newtheorem{thm}{Theorem}
+\newenvironment{theorem}[1]{
+	\renewcommand{\thethm}{#1}
+	\begin{thm}
+		}{\end{thm}}
+
+\newtheorem{lma}{Lemma}
+\newenvironment{lemma}[1]{
+	\renewcommand{\thelma}{#1}
+	\begin{lma}
+		}{\end{lma}}
+
+\theoremstyle{definition}
+\newtheorem{ex}{}
+\newenvironment{exercise}[1]{
+	\renewcommand{\theex}{#1}
+	\begin{ex}
+		}{\end{ex}}
+
+
+\title{Lie Theory: Chapter 11}
+\author{Connor Mooneyhan}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{ex}
+	Let $E = \mathbb{R}^2$ with the usual dot product as the inner product.
+	Determine the missing labels on the diagram for part (c) of Example 11.6.
+	\begin{center}
+		\begin{tikzpicture}[scale=1.5, >=stealth]
+			\foreach \ang in {0, 60, 120, 180, 240, 300} {
+					\draw[->] (0, 0) -- (\ang:1);
+				}
+			\foreach \ang in {30, 90, 150, 210, 270, 330} {
+					\draw[->] (0, 0) -- (\ang:1.732);
+				}
+			\node[right] at (0:1) {$\alpha$};
+			\node[above left] at (150:1.732) {$\beta$};
+		\end{tikzpicture}
+	\end{center}
+\end{ex}
+\begin{proof}
+
+\end{proof}
+
+\begin{ex}
+	Let $E$ be a finite-dimensional real inner-product space.
+	Let $b_1, \dots, b_n$ be a vector space basis of $E$.
+	Show that there is some $z \in E$ such that $(z, b_i) > 0$ for all $i$.
+\end{ex}
+\begin{proof}
+
+\end{proof}
+
+\begin{ex}
+	Let $R$ be as in Exercise 11.1 with $\ell = 2$; that is, $R = \lbrace \pm(\varepsilon_i - \varepsilon_j) : 1 \leq i < j \leq 3 \rbrace$, and let $\alpha_j = \varepsilon_j - \varepsilon_{j+1}$.
+	We may regard the reflections $s_{\alpha_j}$ for $j = 1, 2$ as linear maps on $\mathbb{R}^3$.
+	Determine $s_{\alpha_j}(\varepsilon_i)$ for $1 \leq i \leq 3$ and $1 \leq j \leq 2$.
+	Hence show that $W(R)$ is isomorphic to the symmetric group $S_3$.
+\end{ex}
+\begin{proof}
+
+\end{proof}
+
+\begin{ex}
+	Suppose that $E$ is a finite-dimensional vector space over an infinite field.
+	Suppose $U_1, U_2, \dots, U_n$ are proper subspaces of $E$ of the same dimension.
+	Show that the set-theoretic union $\bigcup_{i=1}^n U_i$ is not a subspace.
+	In particular, it is a proper subset of $E$.
+\end{ex}
+\begin{proof}
+
+\end{proof}
+
+\begin{ex}
+	Suppose that $R$ is a root system in the real inner-product space $E$.
+	Show that \begin{equation*}
+		\check{R} \coloneqq \left\lbrace \frac{2\alpha}{(\alpha, \alpha)} : \alpha \in R \right\rbrace
+	\end{equation*}
+	is also a root system in $E$.
+	Show that the Cartan matrix of $\check{R}$ is the transpose of the Cartan matrix of $R$ (when each is taken with respect to suitable ordering of the roots).
+	One says $\check{R}$ is the dual root system to $R$.
+\end{ex}
+\begin{proof}
+
+\end{proof}
+
+\end{document}
