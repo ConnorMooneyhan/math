@@ -67,7 +67,27 @@
 	\end{center}
 \end{ex}
 \begin{proof}
-
+  By taking successive reflections and adding vectors visually, we finish the labeling as follows:
+	\begin{center}
+		\begin{tikzpicture}[scale=1.5, >=stealth]
+			\foreach \ang in {0, 60, 120, 180, 240, 300} {
+					\draw[->] (0, 0) -- (\ang:1);
+				}
+			\foreach \ang in {30, 90, 150, 210, 270, 330} {
+					\draw[->] (0, 0) -- (\ang:1.732);
+				}
+			\node[right] at (0:1) {$\alpha$};
+			\node[left] at (0:-1) {$-\alpha$};
+			\node[above left] at (150:1.732) {$\beta$};
+			\node[below left] at (-150:1.732) {$-\beta - 3\alpha$};
+			\node[below right] at (150:-1.732) {$-\beta$};
+			\node[above right] at (-150:-1.732) {$\beta + 3\alpha$};
+      \node[above right] at (60:1) {$\beta + 2\alpha$};
+      \node[below] at (50:-1) {$-\beta - 2\alpha$};
+      \node[below] at (-60:1) {$-\beta - \alpha$};
+      \node[above left] at (-70:-1) {$\beta + \alpha$};
+		\end{tikzpicture}
+	\end{center}
 \end{proof}
 
 \begin{ex}

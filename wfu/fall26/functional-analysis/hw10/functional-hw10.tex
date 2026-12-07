@@ -166,7 +166,20 @@ In the problems below, $X, Y$ are Banach spaces.
 	Show that $M_\varphi$ is Fredholm if and only if $\varphi$ has no zeros.
 \end{ex}
 \begin{proof}
+  Suppose $M_\varphi$ is Fredholm and $\varphi$ has a zero $z \in [0,1]$.
+  Then let $S \in C^[0,1]$ be a parametrix for $M_\varphi$, so for each $f \in C^0[0,1]$, $\varphi f S - 1_{C^0[0,1]}$ and $S\varphi  f - 1_{C^0[0,1]}$ are compact\dots
+  % Suppose that $z \in [0, 1]$ is a zero of $\varphi$.
+  % Consider the sequence \begin{equation*}
+  %   F = \lbrace x \mapsto (x - z), x \mapsto (x - z)^2, x \mapsto (x-z)^3, \dots \rbrace \subseteq C^0[0,1].
+  % \end{equation*}
+  % Note that $F$ is a linearly independent list, and for each $f \in F$, $f(z) = 0$.
+  % Thus 
+  Wow I've got no idea where to go with this one!
+  I tried to do something with a basis like $(x-z)$, $(x-z)^2$, \dots, but I'm not sure what to do with it and I have no other ideas for this direction.
+  I've been focusing on the kernel since I'm still struggling to make much sense of the cokernel.
 
+  For the other direction, I don't even know where to start.
+  The contrapositive seems odd because it breaks into two cases, where the kernel is infinite and where the cokernel is infinite, and I've got NO idea what to do with those.
 \end{proof}
 
 \end{document}
