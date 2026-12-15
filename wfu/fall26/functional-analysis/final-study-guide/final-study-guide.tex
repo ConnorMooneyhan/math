@@ -1,0 +1,468 @@
+\documentclass[11pt]{article}
+\usepackage{amsfonts,amsthm,amsmath,amssymb,mathtools}
+\usepackage{enumitem}
+\usepackage{geometry}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{booktabs}
+\IfFileExists{mlmodern.sty}{
+    \usepackage{mlmodern}
+}{}
+
+\geometry{letterpaper, portrait, margin=0.8in}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{3pt}
+
+% Notation matches the course notes.
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\norm}[1]{\left\| #1 \right\|}
+\newcommand{\abs}[1]{\left| #1 \right|}
+\newcommand{\ip}[2]{\left\langle #1, #2 \right\rangle}
+\newcommand{\op}{\mathrm{op}}
+\renewcommand{\Im}{\operatorname{Im}}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\ind}{ind}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Fin}{Fin}
+\DeclareMathOperator{\Fred}{Fred}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\title{Functional Analysis --- Final Study Guide}
+\author{Connor Mooneyhan}
+\date{December 14, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{How to use this guide}
+
+The final has six problems plus a bonus, and each one maps to a section below.
+Problems 1 and 3 also earn back points on midterms 1 and 2, so they count double.
+Prioritize them.
+
+\begin{longtable}{L{1.9in}L{2.2in}L{2.5in}}
+	\toprule
+	\textbf{Final problem} & \textbf{Where to study} & \textbf{The skill it tests} \\
+	\midrule
+	1. Linear functionals and norms & Linear functionals & Upper bound via H\"older, lower bound via a test vector \\
+	2. Compact operators & Recipe 1; Midterm 2 \#1; HW8 & Finite-rank approximation, ideal property \\
+	3. Integral operators & Recipes 3, 4, 6; Midterm 2 \#3--4; HW9 \#2--3 & Finite-sum kernel, or differentiate to an ODE; Fredholm Alternative; adjoint via Fubini \\
+	4. Orthonormal bases & Orthonormal bases; Recipe 2; Midterm 2 \#2 & The ONB theorem (ii) and (v), Bessel, Gram--Schmidt \\
+	5. Fredholm operators & Index rows of the theorem table; HW10 & Compute $\ker$, $\coker$, and index; Atkinson; $\ind(T+K) = \ind T$ \\
+	6. Spectral theorem & Spectral theorem applications & Diagonalize, then compute norms, $f(T)$, and solutions \\
+	Bonus. Fr\'echet derivative (``differentiable'' in the notes), IFT & Derivatives in Banach spaces & Compute $DF(x_0)$, verify the limit definition, apply the IFT \\
+	\bottomrule
+\end{longtable}
+
+The ``For the final'' remark at the end of your notes says to study mostly examples from class and homework, and to expect a problem that asks you to compute a derivative.
+Lower priority, since the outline doesn't name them: Baire/UBT, open mapping, Krein--Milman, Riesz projections, and spectra of shifts.
+
+\textbf{Conventions.} Names, notation, and statements follow your notes: $\norm{\cdot}_\op$, $\cB(X)$, $\cK(X)$, $\Fin(X)$, $R(z) = (T-z)^{-1}$, and $\ip{\cdot}{\cdot}$ linear in the first slot.
+A $\dagger$ marks anything that is \emph{not} in the notes or homework.
+Those items are short consequences of class results, so if you use one on the exam, prove it in a line rather than citing it.
+
+\section*{Game plan for each exam problem}
+
+For each problem: the question it most likely asks, judged from the homework and Midterm 2, and the shortest route through it. The later sections hold the details.
+
+\textbf{Problem 1: Linear functionals and norms.} Likely: ``Show $f$ is a bounded linear functional on $X$ and compute $\norm{f}_\op$. Is the norm attained?''
+\begin{enumerate}[nosep]
+	\item Check linearity in one line.
+	\item Upper bound: $\abs{f(x)} \leq M\norm{x}$ for all $x$, by H\"older, the triangle inequality, or a sup bound.
+	\item Lower bound: a test vector with $\abs{f(x)} = M\norm{x}$ (some $e_j$, the signs of the weights, or $z/\norm{z}$), or a sequence with $\abs{f(x_n)}/\norm{x_n} \to M$.
+	\item Attained? If only a sequence works, say why no single $x$ does (an inequality is strict, or a continuous function can't jump).
+\end{enumerate}
+Backups: $f$ is continuous iff $\ker f$ is closed (HW1 \#4); Hahn--Banach extends $f$ with the same $\norm{\cdot}_\op$.
+
+\textbf{Problem 2: Compact operators.} Likely: ``Show $T$ on $\ell^2$ is compact'' (Midterm 2 \#1), or a yes/no fact from HW8.
+\begin{enumerate}[nosep]
+	\item Don't argue from the subsequence definition.
+	\item Weighted sequence operator: truncate to a finite-rank $T_N$, show $\norm{T - T_N}_\op \leq \sup_{n>N}\abs{a_n} \to 0$, and cite ``$\cK(X)$ is closed''.
+	\item Built from known pieces ($V$, $V^*$, a diagonal, a rank-one map): the ideal property.
+	\item Not compact: find an orthonormal $(e_n)$ with $Te_n \not\to 0$ (HW8 \#3), or note $T$ is invertible in infinite dimensions (HW8 \#2).
+\end{enumerate}
+
+\textbf{Problem 3: Integral operators.} Likely: a kernel on $L^2$, asking for compactness, $T^*$, $\sigma_p$, and unique solvability of $f - cTf = g$ (Midterm 2 \#3--4, HW9 \#2, \#3, \#6).
+\begin{enumerate}[nosep]
+	\item Compact: a finite-sum kernel gives finite rank; a Volterra-type operator is built from $V$ and $V^*$, so use the ideal property.
+	\item $T^*$: write $\ip{Tf}{g}$ as a double integral, swap the order, and read off $T^*g$.
+	\item $\sigma_p$ with a finite-sum kernel $\sum a_i(t)b_i(s)$: for $\lambda \neq 0$, $f = \sum c_ia_i$; plug in and solve the small matrix eigenvalue problem. For $\lambda = 0$, $\ker T$ is nonzero on $L^2$.
+	\item $\sigma_p$ with limits depending on $t$: $f = \frac1\lambda Tf$ is continuous, so differentiate to an ODE, solve it, and impose the endpoint condition.
+	\item The equation: rewrite it as $(T - \frac1c)f = -\frac gc$. By the Fredholm Alternative it is uniquely solvable iff $\frac1c \notin \sigma_p(T)$, which step 3 or 4 decides. If $\frac1c$ is an eigenvalue, it is solvable iff $g \perp \ker(T^* - \overline{1/c})$.
+\end{enumerate}
+
+\textbf{Problem 4: Orthonormal bases.} Likely: ``Show $S$ is dense in $H$'' or ``show $E$ is an orthonormal basis'' (Midterm 2 \#2), or a Gram--Schmidt and distance computation (HW7 \#3).
+\begin{enumerate}[nosep]
+	\item Density or basis: verify (ii) of the ONB theorem. Take $x \perp S$ and turn each $\ip{x}{s} = 0$ into a relation among the coefficients $\ip{x}{e_j}$.
+	\item Use (v), $\norm{x}^2 = \sum\abs{\ip{x}{e_j}}^2 < \infty$, to force every coefficient to 0. Then $x = 0$, and $(M^\perp)^\perp = \overline M$ gives density.
+	\item Don't write an infinite telescoping sum; it doesn't converge in $H$.
+	\item Distance to a finite span: Gram--Schmidt first, then $d(x,S)^2 = \norm{x}^2 - \sum\abs{\ip{x}{e_j}}^2$.
+\end{enumerate}
+
+\textbf{Problem 5: Fredholm operators.} Likely: ``Compute $\ker$, $\coker$, and the index'' of $d/dx$ or $M_\varphi$ with boundary conditions (HW10 \#4--5), or ``show $T$ is Fredholm'' (HW10 \#2).
+\begin{enumerate}[nosep]
+	\item $\ker T$: solve $Tx = 0$ directly.
+	\item $\Im T$: solve $Tx = y$ and find which conditions $y$ must satisfy (e.g.\ $\int g = 0$). $\dim\coker T$ is the number of independent conditions.
+	\item $\ind T = \dim\ker T - \dim\coker T$.
+	\item To prove $T$ is Fredholm, use Atkinson: build $S$ with $ST - 1$ and $TS - 1$ compact (usually finite rank).
+	\item Shortcuts: $\ind(T+K) = \ind T$; $\ind(ST) = \ind S + \ind T$; $\ind(1 - K) = 0$, so $1 - K$ is injective iff surjective.
+\end{enumerate}
+
+\textbf{Problem 6: Spectral theorem applications.} Likely: a compact self-adjoint $T$, often an integral operator with a real symmetric kernel such as $\min(t,s)$. Find its eigen-expansion, then use it for $\norm{T}_\op$, a solution of $(T - \mu)x = y$, or $\sqrt T$.
+\begin{enumerate}[nosep]
+	\item Check the hypotheses: compact (Problem 3, step 1) and self-adjoint (real symmetric kernel, or $T = VV^*$).
+	\item Eigenpairs: Problem 3, steps 3--4. Normalize each $e_k$.
+	\item Write $Tx = \sum\lambda_k\ip{x}{e_k}e_k$; $\ker T$ accounts for the rest of $x$.
+	\item Read off the answer: $\norm{T}_\op = \max\abs{\lambda_k}$; solve $(T - \mu)x = y$ by matching coefficients; $\dagger$ get $f(T)$ by applying $f$ to each $\lambda_k$.
+\end{enumerate}
+
+\textbf{Bonus: Fr\'echet derivatives and the IFT.} Likely: ``Find $DF(x_0)$ for $F$ on $C^0$ or $C^1$ (like $f \mapsto f^2$ or $\int f^3$) and verify it,'' then ``use the IFT to solve $F(x) = y$ for $y$ near $F(x_0)$.''
+\begin{enumerate}[nosep]
+	\item Candidate: $L(h) = \frac{d}{dt}\big|_{t=0}F(x_0 + th)$. Check that $L$ is linear and bounded.
+	\item Verify the limit definition: expand $F(x_0+h) - F(x_0) - L(h)$, bound its norm by $C\norm{h}^2$, divide by $\norm{h}$, and let $h \to 0$.
+	\item IFT hypotheses: $F$ is $C^1$, and $DF(x_0)$ is invertible. Show $DF(x_0)h = g$ has exactly one solution $h$ for every $g$; the open mapping corollary makes the inverse bounded.
+	\item Conclude: $F$ is invertible near $x_0$, so $F(x) = y$ has a unique solution near $x_0$ for each $y$ near $F(x_0)$.
+\end{enumerate}
+
+\section*{Core theorems to know cold}
+
+Statements are as in the notes. The right-hand column tells you when to reach for each one.
+
+\begin{longtable}{L{1.35in}L{3.15in}L{2.1in}}
+	\toprule
+	\textbf{Theorem} & \textbf{Statement (as in the notes)} & \textbf{Reach for it when\dots} \\
+	\midrule
+	\endhead
+	$\cK(X)$ is closed & $\cK(X) \subset \cB(X)$ is closed: $T_j$ compact and $\norm{T_j - T}_\op \to 0$ $\implies$ $T$ compact. On a Hilbert space, $\overline{\Fin(H)} = \cK(H)$ & ``Show $T$ is compact'' \\
+	$\cK(X)$ is an ideal & $\cK(X)$ is a subspace of $\cB(X)$; $T \in \cK(X)$, $S \in \cB(X) \implies TS, ST \in \cK(X)$. Also $T$ compact $\implies T^*$ compact & $T$ is built from $V$, $V^*$, a diagonal, or a finite-rank piece \\
+	Diagonal operators & $T(x_1, x_2, \dots) = (a_1x_1, a_2x_2, \dots)$ on $\ell^2$ is compact iff $\lim a_n = 0$ & Sequence operators with shrinking weights \\
+	Compact facts (HW8, HW9) & $Te_n \to 0$ for orthonormal $(e_n)$ (HW8 \#3); a compact projection has finite-dimensional image (HW8 \#5); $\sum\norm{Te_n}^2 < \infty \implies T$ compact (HW9 \#5); a compact $T$ is invertible only in finite dimensions (HW8 \#2) & Yes/no questions about compact operators \\
+	Fredholm Alternative & $T \in \cK(X)$, $\lambda \neq 0$: either $Tx = \lambda x$ has a nonzero solution, or $T - \lambda$ is invertible. Equivalently $\sigma(T) \setminus \{0\} \subseteq \sigma_p(T)$ & ``Show the equation has a unique solution'' \\
+	Solvability & $T$ compact, $\lambda \neq 0$: $(T - \lambda)x = y$ is solvable iff $y \in \ker(T^* - \bar\lambda)^\perp$; and $T - \lambda$ is injective iff surjective & ``Solvable iff \dots'' (HW9 \#3c) \\
+	Kernel--Image Duality & $\ker(T) = (\Im(T^*))^\perp$; corollaries $\ker(T^*) = \Im(T)^\perp$, $\ker(T)^\perp = \overline{\Im(T^*)}$, $\ker(T^*)^\perp = \overline{\Im(T)}$ & Density, solvability, residual spectrum \\
+	$(M^\perp)^\perp = \overline{M}$ & For a subspace $M$ of $H$, $(M^\perp)^\perp = \overline{M}$. So $M$ is dense iff $M^\perp = \{0\}$ & ``Show $S$ is dense in $H$'' \\
+	Spectra of adjoints & $\sigma(T^*) = \overline{\sigma(T)}$; $\sigma_c(T) = \overline{\sigma_c(T^*)}$; $\sigma_r(T) = \overline{\sigma_p(T^*)} \setminus \sigma_p(T)$ & Residual spectrum (shifts) \\
+	Lemma: $\norm{T}_\op < 1$ & $\norm{T}_\op < 1 \implies 1 - T$ is invertible, since $S_N(T) = 1 + T + \cdots + T^N$ converges. Consequences: $\rho(T)$ is open and $\sigma(T) \subset B_{\norm{T}_\op}[0]$ & Showing $\lambda \in \rho(T)$; resolvent bounds (HW5 \#3) \\
+	Self-adjoint & $T = T^* \iff \ip{Tx}{x} \in \R$ for all $x$; eigenvalues are real; eigenvectors for different eigenvalues are orthogonal; $\norm{T}_\op = \sup_{\norm{x}=1}\abs{\ip{Tx}{x}}$ & Symmetric kernels \\
+	Spectral Theorem & $T$ compact and self-adjoint $\implies$ there are an orthonormal set $\{e_k\}$ and real $\lambda_k$ with $Tx = \sum\lambda_k\ip{x}{e_k}e_k$, and $\lambda_k \to 0$ if there are infinitely many. Also $\norm{T}_\op$ or $-\norm{T}_\op$ is an eigenvalue & Diagonalize, compute norms or square roots \\
+	Atkinson & $T \in \Fred(X,Y)$ iff there are $S_1, S_2 \in \cB(Y,X)$ with $TS_1 - 1_Y \in \cK(Y)$ and $S_2T - 1_X \in \cK(X)$. An $S$ that works on both sides is a parametrix & Prove $T$ is Fredholm (HW10 \#2) \\
+	Index facts & $\ind T = \dim\ker T - \dim\coker T$, with $\coker T = Y/\Im(T)$. $\ind(ST) = \ind S + \ind T$; $\ind(1_X - K) = 0$ (stated, not proved in class); a parametrix has $\ind S = -\ind T$; $\Fred(X,Y)$ is open and $\ind$ is locally constant; $\ind(T + K) = \ind T$ & Compute an index; index 0 and injective $\implies$ surjective \\
+	Riesz projection & $P_{\sigma_1} = -\frac{1}{2\pi i}\int_\Gamma R(z)\,dz$ with $\Gamma$ enclosing only $\sigma_1$. $M = \Im P_{\sigma_1}$ is $T$-invariant and $\sigma(T|_M) = \sigma_1$ & HW6-type matrix computations \\
+	Uniform Boundedness (Banach--Steinhaus) & $\sup_\alpha\norm{T_\alpha(x)} < \infty$ for every $x$ $\implies \sup_\alpha\norm{T_\alpha}_\op < \infty$ ($X$ Banach) & Pointwise-to-uniform bounds (HW2 \#5) \\
+	Open mapping corollary & $T : X \to Y$ bounded, linear, and bijective, with $X$ and $Y$ Banach $\implies$ $T$ is an isomorphism (the inverse is bounded) & Comparable norms are equivalent (HW4 \#4); showing $DF(x_0)$ is invertible \\
+	Hahn--Banach & A bounded linear $f : S \to \R$ on a subspace $S$ extends to $\hat f : V \to \R$ with $\norm{\hat f}_\op = \norm{f}_\op$ & Separating points, $V \to V^{**}$ isometric (HW2 \#2, \#3) \\
+	Riesz Representation & For $\varphi \in H^*$ there is a unique $z$ with $\varphi(x) = \ip{x}{z}$ for all $x$, and $\norm{\varphi}_\op = \norm{z}$ & Defining adjoints; $L^2$ completeness (HW7 \#4) \\
+	\bottomrule
+\end{longtable}
+
+\section*{Recipes by problem type}
+
+Most exam problems fit one of these six templates. Each one is modeled on an example from the notes or a homework problem.
+
+\textbf{1. ``Show $T$ is compact.''}
+Don't argue from the subsequence definition; your professor's note on Midterm 2 \#1 says the same. Pick one of these:
+\begin{enumerate}[nosep]
+	\item \textbf{Approximate by finite-rank operators.} Let $T_N$ keep the first $N$ outputs and set the rest to 0. Bound $\norm{T - T_N}_\op$, then use the fact that $\cK(X)$ is closed. This is how the notes prove $(x_1, \frac{x_2}{2}, \frac{x_3}{3}, \dots)$ is compact.
+	\item \textbf{Build it from known compact operators} using the ideal property. The notes' example writes $T_K = V - V^*$, or alternatively $2V - \ip{\cdot}{1}1$ (compact plus rank one).
+	\item \textbf{Finite rank outright.} If $\Im T \subseteq \spn\{u_1, \dots, u_n\}$ and $T$ is bounded, then $T$ is compact. Example: $(Tf)(x) = x\int_0^1 f$ (HW9 \#3).
+	\item \textbf{The HW9 \#5 criterion.} If $\sum\norm{Te_n}^2 < \infty$ for an orthonormal basis $(e_n)$, then $T$ is compact.
+\end{enumerate}
+The tail estimate for option 1, following the notes' $(x_j/j)$ example:
+\begin{equation*}
+	\norm{(T-T_N)x}^2 = \sum_{n>N}\abs{a_nx_n}^2 \leq \Big(\sup_{n>N}\abs{a_n}\Big)^2\norm{x}^2 \implies \norm{T-T_N}_\op \leq \sup_{n>N}\abs{a_n} \to 0.
+\end{equation*}
+
+\textbf{2. ``Show $S$ is dense in $H$.''}
+Show $S^\perp = \{0\}$, then use $(M^\perp)^\perp = \overline{M}$.
+Take $x \perp S$ and turn each $\ip{x}{s} = 0$ into a condition on the coefficients $\ip{x}{e_j}$.
+Part (v) of the ONB theorem, $\norm{x}^2 = \sum\abs{\ip{x}{e_j}}^2 < \infty$, then forces every coefficient to be 0, and part (ii) gives $x = 0$.
+
+\textbf{3. ``Find $\sigma_p(T)$'' for an integral operator.}
+\begin{itemize}[nosep]
+	\item \textbf{The kernel is a finite sum} $K(t,s) = \sum a_i(t)b_i(s)$, as with $1 + ts$ or $x \cdot 1$ in HW9 \#3. Then $Tf \in \spn\{a_i\}$, so for $\lambda \neq 0$ any eigenfunction is $f = \sum c_ia_i$. Plugging in gives a small matrix eigenvalue problem. Handle $\lambda = 0$ separately: $\ker T$ is cut out by finitely many conditions $\int fb_i = 0$, so it is nonzero (infinite-dimensional) on $L^2$.
+	\item \textbf{The limits of integration depend on $t$,} as in the notes' $T_K$ example and $V$. For $\lambda \neq 0$, $f = \frac{1}{\lambda}Tf$ is continuous, hence differentiable. Differentiate to get an ODE, solve it, and impose the condition you get by evaluating at an endpoint. Handle $\lambda = 0$ by differentiating $Tf = 0$.
+\end{itemize}
+
+\textbf{4. ``Show the equation has a unique solution''} ($f - cKf = g$ with $K$ compact).
+Rewrite it as $(K - \frac1c)f = -\frac gc$.
+By the Fredholm Alternative, it is enough to show $\frac1c \notin \sigma_p(K)$, which is a recipe-3 computation.
+Then $T - \lambda$ is injective, hence surjective, so a solution exists and is unique.
+
+\textbf{5. ``Compute $\sigma(T)$'' for a non-compact $T$.}
+Use $\sigma(T) \subset B_{\norm{T}_\op}[0]$ and the decomposition $\sigma = \sigma_p \sqcup \sigma_c \sqcup \sigma_r$.
+Find $\sigma_p$ by solving $(T - \lambda)x = 0$ directly.
+Find $\sigma_r$ with $\sigma_r(T) = \overline{\sigma_p(T^*)} \setminus \sigma_p(T)$.
+Model examples from the notes:
+\begin{itemize}[nosep]
+	\item $(Mf)(t) = tf(t)$ on $C^0[0,1]$ has $\sigma(M) = [0,1]$, all of it residual. For $\lambda \notin [0,1]$, $f = g/(t - \lambda)$ solves $(M - \lambda)f = g$. For $\lambda \in [0,1]$, $\Im(M - \lambda) \subseteq \{f : f(\lambda) = 0\}$, which is not dense. HW5 \#2 is the same idea on $[a,b]$.
+	\item Left shift $L$: $\sigma_p(L) = \{\abs\lambda < 1\}$, with eigenvector $(1, \lambda, \lambda^2, \dots)$, and $\sigma_c(L) = \{\abs\lambda = 1\}$. For $R = L^*$: $\sigma_p(R) = \emptyset$, $\sigma_r(R) = \{\abs\lambda < 1\}$, and $\sigma_c(R) = \{\abs\lambda = 1\}$.
+\end{itemize}
+
+\textbf{6. ``Compute the adjoint.''}
+Use the defining identity $\ip{Tx}{y} = \ip{x}{T^*y}$.
+Write $\ip{Tf}{g}$ as an integral, swap the order of integration, and read off $T^*g$, as in your HW9 \#3 computation.
+Adjoints from the notes and homework:
+\begin{equation*}
+	(V^*g)(x) = \int_x^1 g(t)\,dt, \qquad M_\varphi^* = M_{\bar\varphi}, \qquad R^* = L, \qquad (T^*)_{ji} = \overline{T_{ij}} \ \text{(matrices)}.
+\end{equation*}
+$\dagger$ For a general kernel, the same swap of integrals gives $K^*(t,s) = \overline{K(s,t)}$.
+
+\section*{Linear functionals and their norms}
+
+In the notes, $V^*$ is the space of continuous linear $f : V \to \F$.
+A linear $f$ is continuous $\iff$ continuous at 0 $\iff$ bounded, meaning $\abs{f(x)} \leq M\norm{x}$.
+The norm is
+\begin{equation*}
+	\norm{f}_\op = \sup_{\norm{x}\leq1}\abs{f(x)} = \sup_{\norm{x}=1}\abs{f(x)} = \sup_{x\neq0}\frac{\abs{f(x)}}{\norm{x}}.
+\end{equation*}
+Computing $\norm{f}_\op$ always takes two inequalities.
+The notes' proof that $(\ell^1)^* \cong \ell^\infty$ is the model: first $\abs{\varphi(x)(y)} \leq \norm{x}_\infty\norm{y}_1$, then $\abs{\varphi(x)(e_j)} = \abs{x_j}$ for the reverse inequality.
+\begin{enumerate}[nosep]
+	\item \textbf{Upper bound.} Show $\abs{f(x)} \leq M\norm{x}$ for every $x$, using H\"older (HW1 \#7), the triangle inequality, or a sup bound.
+	\item \textbf{Lower bound.} Find $x$ with $\abs{f(x)} = M\norm{x}$, or a sequence $x_n$ with $\abs{f(x_n)}/\norm{x_n} \to M$. A basis vector $e_j$, or ``the sign of the weights,'' usually works.
+	\item \textbf{Attained?} If only a sequence works, explain why no single $x$ does. Compare Riesz's lemma, where $d(v, S) = 1$ need not be attained (HW2 \#1).
+\end{enumerate}
+
+\begin{longtable}{L{1.0in}L{1.55in}L{0.6in}L{3.4in}}
+	\toprule
+	\textbf{Space} & \textbf{Functional} & $\norm{f}_\op$ & \textbf{Source / test vector} \\
+	\midrule
+	$\ell^1$ & $\sum x_jy_j$ with $x \in \ell^\infty$ & $\norm{x}_\infty$ & Notes, $(\ell^1)^* \cong \ell^\infty$. Test vectors $e_j$ \\
+	$c_{00} \subset \ell^1$ & $f(e_i) = 1$, i.e.\ $f(x) = \sum x_i$ & $\leq 1$ & Notes. It extends to $\ell^1$ by the density lemma, with the same norm \\
+	$\R(1,1) \subset \R^2$ & $f(x,x) = x$ & $1/\sqrt2$ & Notes. Extending by zero to $\R^2$ gives norm 1, so a careless extension can increase the norm; Hahn--Banach doesn't \\
+	$L^2$ or any $H$ & $\ip{x}{z}$ & $\norm{z}$ & Notes, Riesz Representation. Test vector $z/\norm{z}$ \\
+	$\ell^p$, $1<p<\infty$ & $\sum a_nx_n$ with $a \in \ell^q$ & $\norm{a}_q$ & Notes state $(\ell^p)^* = \ell^q$. $\dagger$ Test vector $x_n = \abs{a_n}^{q-1}\sgn(a_n)$ \\
+	$c_0$ (sup norm) & $\sum a_nx_n$ with $a \in \ell^1$ & $\norm{a}_1$ & $\dagger$ Test $(\sgn a_1, \dots, \sgn a_N, 0, \dots)$. Not attained if infinitely many $a_n \neq 0$; this is the functional behind HW2 \#1 \\
+	$C^0[0,1]$ & $g(a) - g(b)$ & $2$ & $\dagger$ $g = 1$ at $a$, $-1$ at $b$, linear in between \\
+	$C^0[0,1]$ & $\int_0^{1/2}g - \int_{1/2}^1 g$ & $1$ & $\dagger$ Steep ramps through $\frac12$. Not attained, since a continuous $g$ can't jump \\
+	\bottomrule
+\end{longtable}
+
+Related tools:
+\begin{itemize}[nosep]
+	\item \textbf{Continuity:} $f$ is continuous iff $\ker f$ is closed (HW1 \#4).
+	\item \textbf{Density argument (notes):} a bounded $f$ on a dense subspace $D$ extends uniquely to $V$ with the same $\norm{\cdot}_\op$, via $\tilde f(v) = \lim f(v_n)$ for $v_n \to v$.
+	\item \textbf{Hahn--Banach:} any bounded $f$ on a subspace extends with the same $\norm{\cdot}_\op$. In HW2 \#3, the functional $v \mapsto \norm{v}$ on $\R v$ extends to all of $V$, which shows $j : V \to V^{**}$ is an isometry.
+	\item \textbf{Duals in the notes:} $(\ell^p)^* = \ell^q$ for $1 < p < \infty$; $(\ell^1)^* = \ell^\infty$; $(\ell^\infty)^* = \mathrm{ba}(\N)$. $V^*$ is always Banach.
+	\item \textbf{$\dagger$ Distance to a kernel:} $d(x, \ker f) = \abs{f(x)}/\norm{f}_\op$. This links norm attainment to Riesz's lemma questions like HW2 \#1; prove it before using it.
+\end{itemize}
+
+\section*{Orthonormal bases}
+
+In the notes, an orthonormal basis is a \emph{maximal} orthonormal set.
+Bessel's inequality, $\sum\abs{\ip{v}{e_j}}^2 \leq \norm{v}^2$, holds for any orthonormal set.
+The main theorem: for an orthonormal set $E = \{e_j\}$, the following are equivalent.
+Most proofs consist of choosing which one to verify.
+\begin{enumerate}[label=(\roman*),nosep]
+	\item $E$ is an orthonormal basis.
+	\item If $v \perp E$, then $v = 0$. \emph{Usually the easiest one to check.}
+	\item $v = \sum\ip{v}{e_j}e_j$ for every $v \in H$.
+	\item Every $v \in H$ can be written as $v = \sum\alpha_je_j$ for some scalars $\alpha_j$.
+	\item $\norm{v}^2 = \sum\abs{\ip{v}{e_j}}^2$ for every $v \in H$.
+	\item $\ip{u}{v} = \sum\ip{u}{e_j}\overline{\ip{v}{e_j}}$ for all $u, v \in H$.
+\end{enumerate}
+
+\begin{longtable}{L{2.0in}L{4.6in}}
+	\toprule
+	\textbf{Task} & \textbf{Move} \\
+	\midrule
+	Show $S$ is dense, or $E$ is a basis & Verify (ii): take $x \perp S$ and force $x = 0$ using (v) (Midterm 2 \#2) \\
+	Does $\sum\alpha_je_j$ converge? & Yes when $\sum\abs{\alpha_j}^2 < \infty$. As in the notes' proof of (ii) $\Rightarrow$ (iii), the partial sums are Cauchy because $\norm{S_n - S_m}^2 = \sum_{n<j\leq m}\abs{\alpha_j}^2$ \\
+	Distance from $x$ to $S = \spn\{e_1, \dots, e_m\}$ & $P_S(x) = \sum\ip{x}{e_j}e_j$ is the closest point (notes). Since $\norm{x}^2 = \norm{Px}^2 + \norm{Qx}^2$, $d(x,S)^2 = \norm{x}^2 - \sum\abs{\ip{x}{e_j}}^2$ \\
+	Make a set orthonormal & Gram--Schmidt (HW7 \#2). For $1, x, x^2$ in $L^2[-1,1]$, your HW7 \#3 answer was $e_1 = \frac{1}{\sqrt2}$, $e_2 = \frac{\sqrt3x}{\sqrt2}$, $e_3 = \frac{\sqrt5(3x^2-1)}{2\sqrt2}$. Then $d(x^3, \spn)^2 = \frac27 - \abs{\ip{x^3}{e_2}}^2 = \frac27 - \frac{6}{25} = \frac{8}{175}$ \\
+	Facts about an orthonormal sequence & No subsequence converges, since $\norm{e_n - e_m} = \sqrt2$ (notes, $e_n$ in $\ell^p$). $e_n \to 0$ weakly, because Bessel gives $\sum\abs{\ip{g}{e_n}}^2 < \infty$ (HW7 \#5). $Te_n \to 0$ when $T$ is compact (HW8 \#3) \\
+	Define an operator by its values on a basis & Diagonal $T(x) = (a_nx_n)$ on $\ell^2$ is compact iff $a_n \to 0$ (notes) \\
+	\bottomrule
+\end{longtable}
+
+Bases from the course: $e_1, e_2, \dots$ in $\ell^2$ (a Schauder basis, per the notes) and the Legendre polynomials (HW7 \#3).
+A separable infinite-dimensional $H$ is isomorphic to $\ell^2$ (notes, Fredholm remark).
+
+$\dagger$ A Fourier example in case Problem 4 uses one: $e_n = e^{2\pi inx}$ ($n \in \Z$) is an orthonormal basis of $L^2[0,1]$.
+For $f(x) = x$, $\ip{f}{e_0} = \frac12$ and $\ip{f}{e_n} = \frac{i}{2\pi n}$ for $n \neq 0$, so (v) gives
+\begin{equation*}
+	\tfrac13 = \norm{f}^2 = \tfrac14 + 2\sum_{n\geq1}\frac{1}{4\pi^2n^2} \implies \sum_{n\geq1}\frac{1}{n^2} = \frac{\pi^2}{6}.
+\end{equation*}
+
+\section*{Spectral theorem applications}
+
+What the notes prove, in order:
+\begin{enumerate}[nosep]
+	\item If $T \neq 0$ is compact and self-adjoint, then $\norm{T}_\op$ or $-\norm{T}_\op$ is an eigenvalue.
+	\item \textbf{Spectral Theorem:} for $T$ compact and self-adjoint, $Tx = \sum\lambda_k\ip{x}{e_k}e_k$ with $\{e_k\}$ orthonormal, $\lambda_k$ real, and $\lambda_k \to 0$ if there are infinitely many. The proof restricts $T$ to $E_n^\perp$ and repeats step 1, so $\abs{\lambda_1} \geq \abs{\lambda_2} \geq \cdots$.
+	\item \textbf{Remarks:} $\{e_k\}$ is an orthonormal basis of $\overline{\Im(T)}$, and every eigenvalue $\lambda \neq 0$ of $T$ is one of the $\lambda_k$.
+\end{enumerate}
+Kernel--image duality with $T^* = T$ gives $\ker(T)^\perp = \overline{\Im(T)}$. So by the notes' projection theorem, every $x$ splits as
+\begin{equation*}
+	x = Px + \sum_k\ip{x}{e_k}e_k, \qquad P = \text{orthogonal projection onto } \ker T, \qquad Tx = \sum_k\lambda_k\ip{x}{e_k}e_k.
+\end{equation*}
+
+Applications: once $T$ is diagonalized, each question below reduces to the numbers $\lambda_k$.
+
+\begin{longtable}{L{2.2in}L{4.4in}}
+	\toprule
+	\textbf{Question} & \textbf{Answer} \\
+	\midrule
+	$\sigma(T)$ & By the Fredholm Alternative, $\sigma(T) \setminus \{0\} = \{\lambda_k\}$. Also $0 \in \sigma(T)$ when $\dim H = \infty$, as you used in HW9 \#3 \\
+	$\norm{T}_\op$ & $= \max\abs{\lambda_k} = \abs{\lambda_1}$ (step 1) \\
+	Extreme eigenvalues & If $\inf_{\norm{x}=1}\ip{Tx}{x}$ is attained at $x_0$, then it is an eigenvalue with eigenvector $x_0$; same for $\sup$ (notes). $M_tf = tf$ shows it can fail to be attained \\
+	Solve $(T - \mu)x = y$, $\mu = \lambda_j \neq 0$ & Solvable iff $y \in \ker(T - \lambda_j)^\perp$ (Fredholm solvability, using $T^* = T$ and $\lambda_j$ real). Solutions are unique up to adding $\ker(T - \lambda_j)$ \\
+	$\dagger$ Solve $(T - \mu)x = y$, $\mu \neq 0$ not an eigenvalue & Match coefficients in the expansion: $x = -\frac1\mu Py + \sum\frac{\ip{y}{e_k}}{\lambda_k - \mu}e_k$ \\
+	$\dagger$ Functions of $T$ & $T^nx = \sum\lambda_k^n\ip{x}{e_k}e_k$ (iterate the expansion). In general $f(T)x = f(0)Px + \sum f(\lambda_k)\ip{x}{e_k}e_k$, consistent with the notes' $f(T) = -\frac{1}{2\pi i}\int_\Gamma f(z)R(z)\,dz$. If every $\lambda_k \geq 0$, $\sqrt T$ is the case $f = \sqrt{\cdot}$ \\
+	$\dagger$ $\ip{Tx}{x} \geq 0$ for all $x$ & Holds iff every $\lambda_k \geq 0$, since $\ip{Tx}{x} = \sum\lambda_k\abs{\ip{x}{e_k}}^2$ \\
+	\bottomrule
+\end{longtable}
+
+Worked example: $(Tf)(t) = \int_0^1\min(t,s)f(s)\,ds$ on $L^2[0,1]$. Using $V^*$ from HW9 \#2,
+\begin{equation*}
+	(VV^*f)(t) = \int_0^t\int_u^1 f(s)\,ds\,du = \int_0^1\min(t,s)f(s)\,ds.
+\end{equation*}
+So $T = VV^*$. It is compact by the ideal property, and self-adjoint because $(VV^*)^* = VV^*$.
+For $\lambda \neq 0$, $f = \frac1\lambda Tf$ can be differentiated twice, giving $\lambda f'' = -f$ with $f(0) = 0$ and $f'(1) = 0$. Therefore
+\begin{equation*}
+	e_n(t) = \sqrt2\sin\big((n - \tfrac12)\pi t\big), \qquad \lambda_n = \frac{1}{(n-\frac12)^2\pi^2}, \qquad \norm{T}_\op = \lambda_1 = \frac{4}{\pi^2}.
+\end{equation*}
+For $\lambda = 0$, $Tf = 0$ gives $f = -(Tf)'' = 0$, so $\ker T = \{0\}$.
+
+\section*{Derivatives in Banach spaces and the IFT (bonus)}
+
+The final calls this the Fr\'echet derivative.
+The notes say $F$ is \textbf{differentiable at $x_0$} (also ``strongly differentiable'') if there is an $L \in \cB(X,Y)$ with
+\begin{equation*}
+	\lim_{h\to0}\frac{\norm{F(x_0+h) - F(x_0) - L(h)}_Y}{\norm{h}_X} = 0.
+\end{equation*}
+Such an $L$ is unique, and we write $L = DF(x_0)$.
+$F$ is $C^1$ if $x \mapsto DF(x)$ is continuous as a map from $U$ to $\cB(X,Y)$.
+The recipe, as in the notes' examples:
+\begin{enumerate}[nosep]
+	\item \textbf{Find the candidate with a directional derivative.} $D_vF(x_0) = \lim_{t\to0}\frac{F(x_0+tv) - F(x_0)}{t}$, which you compute as $\frac{d}{dt}\big|_{t=0}F(x_0+tv)$. When both exist, $D_vF(x_0) = DF(x_0)v$. The notes find $DA$ and $D\cL$ this way.
+	\item \textbf{Verify the limit definition.} Write out $F(x_0+h) - F(x_0) - L(h)$, bound its norm, divide by $\norm{h}$, and show the quotient $\to 0$. Also check that $L$ is linear and bounded.
+	\item \textbf{Inverse Function Theorem} (notes): if $F$ is $C^k$ with $k \geq 1$ and $DF(x_0)$ is invertible, then $F$ is invertible near $x_0$ and the local inverse is $C^k$. To check invertibility, show $DF(x_0)h = g$ has exactly one solution $h$ for every $g$, as the notes do for $h' + 2h = g$. The open mapping corollary then makes the inverse bounded.
+\end{enumerate}
+
+The examples from the notes:
+
+\begin{longtable}{L{2.15in}L{1.6in}L{2.85in}}
+	\toprule
+	$F$ & $DF(x_0)h$ & \textbf{How it's verified or used} \\
+	\midrule
+	$f \in \cB(X,Y)$ & $f(h)$ & The quotient is 0, so $Df$ is constant \\
+	$\mathrm{Sq} : C^0[0,1] \to C^0[0,1]$, $f \mapsto f^2$ & $2f_0h$ & The remainder is $h^2$, and $\frac{\norm{h^2}}{\norm h} \leq \frac{\norm{h}^2}{\norm h} \to 0$ \\
+	$A : C^1[0,1] \to C^0[0,1]$, $f \mapsto \sqrt{1 + (f')^2}$ & $\frac{f_0'h'}{\sqrt{1+(f_0')^2}}$ & $\frac{d}{dt}\big|_{t=0}A(f_0 + th)$ \\
+	Length $\cL(f) = \int_a^b\sqrt{1+(f')^2}$ on $C^1[a,b]$ & $\int_a^b\frac{f_0'h'}{\sqrt{1+(f_0')^2}}$ & Critical points with $h(a) = h(b) = 0$: the lemma ($\int\varphi h' = 0$ for all $h \in C^1_0 \implies \varphi$ constant) gives $f_0'$ constant, so straight lines \\
+	$\mathrm{Sq} : \cB(X) \to \cB(X)$, $L \mapsto L^2$ & $LH + HL$ & At $1_X$ this is $2H$, which is invertible. By the IFT, every $L$ near $1_X$ has a square root \\
+	$P : C^1(S^1) \to C^0(S^1)$, $f \mapsto f' + f^2$ & $h' + 2f_0h$ & $P(1) = 1$. Solve $h' + 2h = g$ with the integrating factor $e^{2x}$; periodicity fixes the constant, so $DP(1)$ is invertible. Hence $f' + f^2 = g$ is uniquely solvable near 1 for $g$ near 1 \\
+	\bottomrule
+\end{longtable}
+
+Warnings from the notes:
+\begin{itemize}[nosep]
+	\item All directional derivatives can exist at a point where $F$ is not differentiable. The notes' example is $f = 1$ on the parabola $x = y^2$, $x > 0$, and $f = 0$ elsewhere: every $D_vf(0,0) = 0$, but $f$ is not continuous at $(0,0)$.
+	\item Differentiable at $x_0$ $\implies$ continuous at $x_0$.
+	\item The norms matter. $A$ maps $C^1$ to $C^0$, and no norm on $C^\infty$ makes $\frac{d}{dx}$ bounded (HW3 \#3).
+\end{itemize}
+
+\section*{Midterm 2 post-mortem}
+
+The common thread: each time you set up the problem correctly, then tried to brute-force it from the definitions instead of citing the one theorem that finishes it.
+
+\begin{longtable}{L{0.2in}L{1.6in}L{0.45in}L{2.1in}L{2.1in}}
+	\toprule
+	\# & \textbf{Topic} & \textbf{Score} & \textbf{What went wrong} & \textbf{The move} \\
+	\midrule
+	1 & Compactness of $W$ on $\ell^2$ & 3/10 & Used the subsequence definition directly & Finite-rank approximation (recipe 1) \\
+	2 & Density of $\spn\{e_n - e_{n+1}\}$ & 5/10 & Infinite telescoping sum, which doesn't converge in $H$ & $S^\perp = \{0\}$ via ONB theorem (v) (recipe 2) \\
+	3 & $\sigma_p$ of kernel $1 + ts$ & 5/10 & Integrated by parts instead of using the rank-2 structure & Kernel is a finite sum $\implies f = a + bt$ (recipe 3) \\
+	4 & $f - 2Vf = g$ uniquely solvable & 3/10 & Remembered Fredholm but not how to apply it & Fredholm Alternative + $V$ has no eigenvalues (recipe 4) \\
+	\bottomrule
+\end{longtable}
+
+\textbf{Problem 1.} $W(x) = (\frac{x_2}2, \frac{x_4}4, \frac{x_6}6, \dots)$. Let $W_N$ keep the first $N$ entries and set the rest to 0; $W_N$ has finite rank. Then
+\begin{equation*}
+	\norm{(W - W_N)x}^2 = \sum_{i>N}\frac{\abs{x_{2i}}^2}{(2i)^2} \leq \frac{\norm{x}^2}{4(N+1)^2} \implies \norm{W - W_N}_\op \leq \frac{1}{2(N+1)} \to 0.
+\end{equation*}
+$\cK(\ell^2)$ is closed in $\cB(\ell^2)$, so $W$ is compact.
+(Or: $W = D \circ P$ with $P(x) = (x_2, x_4, \dots)$ bounded and $D = \mathrm{diag}(\frac12, \frac14, \dots)$ compact because its weights tend to 0.)
+
+\textbf{Problem 2.} Let $x \perp S$. Then $\ip{x}{e_n} = \ip{x}{e_{n+1}}$ for every $n$, so every coefficient $\ip{x}{e_n}$ equals the same constant $c$.
+Part (v) of the ONB theorem gives $\sum\abs{c}^2 = \norm{x}^2 < \infty$, so $c = 0$ and $x = 0$.
+Hence $S^\perp = \{0\}$, and $\overline{S} = (S^\perp)^\perp = H$.
+Your telescoping idea fails because $\sum(e_j - e_{j+1})$ doesn't converge: every term has norm $\sqrt2$. The fix is to average:
+\begin{equation*}
+	e_1 - \frac1N\sum_{k=1}^Ne_k = \sum_{n=1}^{N-1}\frac{N-n}{N}(e_n - e_{n+1}) \in S, \qquad \norm{\frac1N\sum_{k=1}^Ne_k} = \frac{1}{\sqrt N} \to 0.
+\end{equation*}
+So $e_1 \in \overline{S}$. Shifting indices gives every $e_n$, so $\overline{S} = H$.
+
+\textbf{Problem 3.} $(Tf)(t) = \ip{f}{1} + t\ip{f}{s}$, so $\Im T \subseteq \spn\{1, t\}$. For $\lambda \neq 0$, any eigenfunction is $f = a + bt$:
+\begin{equation*}
+	T(a + bt) = \int_{-1}^1(1+ts)(a+bs)\,ds = 2a + \tfrac23bt.
+\end{equation*}
+So $\lambda = 2$ with $f = 1$, and $\lambda = \frac23$ with $f = t$.
+For $\lambda = 0$, $\ker T = \{f : \int f = 0 = \int sf\}$ is nonzero; for example, $t^2 - \frac13$ is in it. So $\sigma_p(T) = \{0, \frac23, 2\}$.
+Sanity check: the kernel is symmetric, so $T$ is self-adjoint and the eigenvalues must be real.
+
+\textbf{Problem 4.} The equation says $(V - \frac12)f = -\frac g2$. $V$ is compact and $\frac12 \neq 0$, so by the Fredholm Alternative it is enough to show $\frac12 \notin \sigma_p(V)$.
+Suppose $Vf = \frac f2$. Then $f = 2Vf$ is continuous, so $Vf$ is $C^1$, so $f$ is $C^1$.
+Differentiating gives $f' = 2f$, and $f(0) = 2(Vf)(0) = 0$, so $f \equiv 0$.
+Therefore $V - \frac12$ is injective, hence invertible, and the solution exists and is unique.
+(The same argument shows $\sigma_p(V) = \emptyset$ and $\sigma(V) = \{0\}$.)
+
+\section*{Homework problems likely to reappear}
+
+The midterm reused HW ideas almost directly: Problem 3 is HW9 \#3 with a different kernel, and Problem 4 uses the operator from HW9 \#2 and \#6.
+
+\begin{longtable}{L{0.6in}L{1.8in}L{4.2in}}
+	\toprule
+	\textbf{HW} & \textbf{Problem} & \textbf{Key idea} \\
+	\midrule
+	\endhead
+	9 \#3 & $(Tf)(x) = x\int f$: compact, $T^*$, $\sigma$, solvability & Rank one, so compact. Your Fubini computation gives $(T^*g)(x) = \int_0^1\bar tg(t)\,dt$, a constant function. The only eigenvalues are $\frac12$ ($f = x$) and 0. $(T - \frac12)f = g$ is solvable $\iff g \perp \ker(T^* - \frac12) = \spn\{1\} \iff \int g = 0$ \\
+	9 \#2, \#6 & Volterra $V$: $V^*$, compactness & Fubini on the triangle gives $V^*g = \int_x^1 g$. Compact by the HW's step-function program: $V_N$ has finite rank and $\norm{V - V_N}_\op \to 0$, so $V \in \cK$ because $\cK$ is closed \\
+	9 \#5 & $\sum\norm{Te_n}^2 < \infty \implies$ compact & $T_N = TP_N$ has finite rank, and $\norm{T - T_N}^2 \leq \sum_{n>N}\norm{Te_n}^2 \to 0$ by Cauchy--Schwarz \\
+	9 \#1 & $T - \lambda$ bounded below on $\ker(T-\lambda)^\perp$ & Contradiction: unit $x_n$ with $(T-\lambda)x_n \to 0$; compactness gives $Tx_n \to y$, so $x_n \to y/\lambda$, an eigenvector that is also $\perp$ the kernel \\
+	9 \#4 & Orthogonal $\iff P = P^* \iff \norm{P} = 1$ & For $\norm{P} = 1 \implies$ orthogonal, take $x \in \Im P$, $y \in \ker P$ and expand $\norm{x + ty} \geq \norm{x}$ \\
+	8 \#2--5 & Compact yes/no facts & \#2: yes in finite dimensions (your example: the identity on $\R$); never in infinite dimensions, since $1 = T^{-1}T$ would be compact. \#3: your argument takes $Te_m \to y$ on a subsequence; then $\ip{Te_m}{y} = \ip{e_m}{T^*y} \to 0$ by Bessel, so $y = 0$. Apply this to every subsequence to get $Te_n \to 0$. \#4: no; your example $(0, x_1, 0, x_3, \dots)$ has $T^2 = 0$. \#5: $T$ is the identity on $\Im T$, so an orthonormal sequence in $\Im T$ would satisfy $e_n = Te_n \to 0$, which is impossible \\
+	10 \#1, \#2 & $\dim\coker(1-K) \leq \dim\ker(1-K)$; Atkinson & \#1: if $\dim\coker > \dim\ker$, take a finite-rank $F$ mapping $\ker(1-K)$ injectively into a complement of $\Im(1-K)$, and 0 on a closed complement of the kernel. Then $K - F$ is compact and $1 - (K - F)$ is injective but not surjective, contradicting the Fredholm Alternative. \#2 (your start): $\ker T \subseteq \ker(S_2T)$ and $\Im T \supseteq \Im(TS_1)$, and \#1 bounds both \\
+	10 \#4, \#5 & Index of $d/dx$; $M_\varphi$ Fredholm $\iff$ no zeros & $f(0) = 0$: kernel 0, onto, index 0. $f(0) = f(1) = 0$: kernel 0, coker spanned by the constants (your argument), so index $-1$. No zeros: $M_{1/\varphi}$ is the inverse. A zero at $x_0$: either $\varphi \equiv 0$ on an interval (infinite-dimensional kernel), or $\ker = 0$, and then Fredholm would force $\norm{\varphi f} \geq c\norm{f}$, which fails for bumps concentrated near $x_0$ \\
+	5 \#2--4 & $\sigma = [a,b]$; resolvent $\to 0$; resolvent equation & Multiply by a function with range $[a,b]$. The $\norm{T}_\op < 1$ lemma gives $\norm{(T-\lambda)^{-1}}_\op \leq 1/(\abs\lambda - \norm{T}_\op)$. Use $R_\lambda - R_\mu = R_\lambda[(T-\mu) - (T-\lambda)]R_\mu$ \\
+	6 \#4 & Riesz projections of a $3\times3$ matrix & Compute $R(z) = (A - z)^{-1}$ entrywise, then integrate around each eigenvalue \\
+	7 \#3, \#5 & Gram--Schmidt in $L^2[-1,1]$; converging weakly & Distance $=$ norm of the component orthogonal to the span. $e_n \to 0$ weakly by Bessel. Weak convergence plus $\norm{h_n} \to \norm{h}$ gives norm convergence (expand $\norm{h_n - h}^2$) \\
+	4 \#1, \#4 & Norm of the left shift; comparable $\implies$ equivalent & $\norm{S_L}_\op = 1$. Apply the OMT corollary to $\mathrm{id} : (X, \norm\cdot_2) \to (X, \norm\cdot_1)$ \\
+	2 \#5 & UBT from Baire & The sets $\{x : \sup_\alpha\norm{T_\alpha x} \leq n\}$ are closed and cover $X$, so one has nonempty interior \\
+	1 \#4, 2 \#2 & $f$ continuous $\iff \ker f$ closed; $V^*$ separates points & If $f$ is unbounded, find $x_n \to x_0 \notin \ker f$ with $x_n \in \ker f$. Separation: Hahn--Banach on $\spn\{x, y\}$ (your solution) \\
+	\bottomrule
+\end{longtable}
+
+\section*{Practice checklist}
+
+Work these closed-book under a timer, in order.
+\begin{enumerate}[label=$\square$, leftmargin=*, nosep]
+	\item Redo all four Midterm 2 problems from a blank page, without looking at the post-mortem.
+	\item Show $T(x) = (x_1, \frac{x_2}{\sqrt2}, \frac{x_3}{\sqrt3}, \dots)$ is compact on $\ell^2$. Then show $T(x) = (x_2, x_3, \dots)$ is not (use $Te_n \to 0$).
+	\item Show $\spn\{e_n + e_{n+1}\}$ is dense in $H$. (Careful: the alternating signs change the step that uses (v).)
+	\item Find $\sigma_p$ for $K(t,s) = ts^2 + t^2s$ on $L^2[-1,1]$ and $K(t,s) = \min(t,s)$ on $L^2[0,1]$ (ODE $f'' = -f/\lambda$, $f(0) = 0$, $f'(1) = 0$).
+	\item Show $f(x) - 2\int_0^1 xsf(s)\,ds = g(x)$ has a unique solution for every $g \in L^2[0,1]$. For which $c$ does $f - c\int_0^1 xsf(s)\,ds = g$ fail to be uniquely solvable?
+	\item Compute $V^*$ and $T_K^*$ for $K(t,s) = 1$ if $s \leq t$, $-1$ if $s > t$; then find $\sigma_p(T_K)$. (The example in your notes has the answer.)
+	\item State the Spectral Theorem for compact self-adjoint operators and sketch why $\lambda_k \to 0$.
+	\item Compute the index of $d/dx : \{f \in C^1 : f(0) = f(1) = 0\} \to C^0$ and explain why $\ind(T + K) = \ind T$.
+	\item Five-minute drills: UBT from Baire; comparable $\implies$ equivalent norms; $f$ continuous $\iff \ker f$ closed; $\sigma(T) \subset B_{\norm{T}_\op}[0]$.
+	\item Compute $\norm{f}_\op$ for $f(x) = \sum x_n/n$ on $\ell^2$, on $\ell^1$, and on $c_0$. In each case, say whether the norm is attained.
+	\item Compute $\norm{f}_\op$ for $f(g) = \int_0^1(2t-1)g(t)\,dt$ on $C^0[0,1]$, and decide whether it is attained.
+	\item Show $\{\sqrt2\sin(n\pi x)\}$ is orthonormal in $L^2[0,1]$. Assuming it is a basis ($\dagger$), use (v) of the ONB theorem on $f(x) = x$ to evaluate $\sum1/n^2$ again.
+	\item Find $\sqrt T$ for $(Tf)(t) = \int_0^1\min(t,s)f(s)\,ds$ as an eigen-expansion, and solve $(T - 1)f = g$.
+	\item Find $DF(f_0)$ for $F(f) = \int_0^1 f^3$ on $C^0[0,1]$ and verify the limit definition. Then use the IFT to solve $L^3 = A$ for $A$ near $1_X$ in $\cB(X)$.
+\end{enumerate}
+
+\end{document}

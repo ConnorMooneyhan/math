@@ -67,7 +67,7 @@
 	\end{center}
 \end{ex}
 \begin{proof}
-  By taking successive reflections and adding vectors visually, we finish the labeling as follows:
+	By taking successive reflections and adding vectors visually, we finish the labeling as follows:
 	\begin{center}
 		\begin{tikzpicture}[scale=1.5, >=stealth]
 			\foreach \ang in {0, 60, 120, 180, 240, 300} {
@@ -82,10 +82,10 @@
 			\node[below left] at (-150:1.732) {$-\beta - 3\alpha$};
 			\node[below right] at (150:-1.732) {$-\beta$};
 			\node[above right] at (-150:-1.732) {$\beta + 3\alpha$};
-      \node[above right] at (60:1) {$\beta + 2\alpha$};
-      \node[below] at (50:-1) {$-\beta - 2\alpha$};
-      \node[below] at (-60:1) {$-\beta - \alpha$};
-      \node[above left] at (-70:-1) {$\beta + \alpha$};
+			\node[above right] at (60:1) {$\beta + 2\alpha$};
+			\node[below] at (50:-1) {$-\beta - 2\alpha$};
+			\node[below] at (-60:1) {$-\beta - \alpha$};
+			\node[above left] at (-70:-1) {$\beta + \alpha$};
 		\end{tikzpicture}
 	\end{center}
 \end{proof}
@@ -96,7 +96,9 @@
 	Show that there is some $z \in E$ such that $(z, b_i) > 0$ for all $i$.
 \end{ex}
 \begin{proof}
-
+	For each $i$, choose a nonzero vector $a_i'$ which is orthogonal to each $b_j$ when $i \neq j$, then scale it to get $a_i$ such that $(a_i, b_j) = \delta_{ij}$.
+	The scaling is possible because $(a_i', b_i) = 0$ would imply that $a_i'$ is orthogonal to every basis vector, so $a_i' = 0$, contradicting our assumption that $a_i'$ is nonzero.
+	Then the vector $z = a_1 + \cdots + a_n$ has the property that $(z, b_i) = (a_i, b_i) = 1 > 0$ for every $i$, as desired.
 \end{proof}
 
 \begin{ex}
@@ -106,7 +108,40 @@
 	Hence show that $W(R)$ is isomorphic to the symmetric group $S_3$.
 \end{ex}
 \begin{proof}
+	First we consider $s_{\alpha_1}$.
+	Since $\alpha_1 = (1, -1, 0)$, the plane normal to $\alpha_1$ is described by the equation $y = x$, where $y$ represents the second coordinate and $x$ represents the first.
+	Reflection about this plane thus has the effect of not changing the third coordinate and reflecting the projection onto the $x$-$y$ plane about the line $y = x$.
+	Thus \begin{align*}
+		s_{\alpha_1}(\varepsilon_1) & = \varepsilon_2  \\
+		s_{\alpha_1}(\varepsilon_2) & = \varepsilon_1  \\
+		s_{\alpha_1}(\varepsilon_3) & = \varepsilon_3.
+	\end{align*}
 
+	Now for $s_{\alpha_2}$, the plane normal to $\alpha_2 = (0, 1, -1)$ is described by the equation $y = z$.
+	Thus reflection about this plane holds the $x$-coordinate constant and reflects the projection onto the $y$-$z$ plane about the line $y = z$.
+	Then we have \begin{align*}
+		s_{\alpha_2}(\varepsilon_1) & = \varepsilon_1  \\
+		s_{\alpha_2}(\varepsilon_2) & = \varepsilon_3  \\
+		s_{\alpha_2}(\varepsilon_3) & = \varepsilon_2.
+	\end{align*}
+
+	We can see that $W(R)$ is isomorphic to $S_3$ by seeing if the reflections $s_r$ for each $r \in R$ generate each permutation in $S_3$.
+	To do this, we associate to each $s_r$ the permutation \begin{equation*}
+		\lbrace \varepsilon_1, \varepsilon_2, \varepsilon_3 \rbrace \mapsto \lbrace s_r(\varepsilon_1), s_r(\varepsilon_2), s_r(\varepsilon_3) \rbrace.
+	\end{equation*}
+	The reflections $s_{\varepsilon_1 - \varepsilon_2}, s_{\varepsilon_2 - \varepsilon_3},$ and $s_{\varepsilon_1 - \varepsilon_3}$ generate $W(R)$ since $s_r = s_{-r}$ for each $r$, so \begin{align*}
+		s_{\varepsilon_1 - \varepsilon_2}(\lbrace \varepsilon_1, \varepsilon_2, \varepsilon_3 \rbrace) & = \lbrace \varepsilon_2, \varepsilon_1, \varepsilon_3 \rbrace  \\
+		s_{\varepsilon_2 - \varepsilon_3}(\lbrace \varepsilon_1, \varepsilon_2, \varepsilon_3 \rbrace) & = \lbrace \varepsilon_1, \varepsilon_3, \varepsilon_2 \rbrace  \\
+		s_{\varepsilon_1 - \varepsilon_3}(\lbrace \varepsilon_1, \varepsilon_2, \varepsilon_3 \rbrace) & = \lbrace \varepsilon_3, \varepsilon_2, \varepsilon_1 \rbrace.
+	\end{align*}
+	These are indeed three elements of $S_3$, so $W(R) \subseteq S_3$.
+	Now we just need to account for the other three elements of $S_3$ via combinations of the above generators like so: \begin{align*}
+		s_{\varepsilon_1 - \varepsilon_2} \circ s_{\varepsilon_1 - \varepsilon_2}(\lbrace \varepsilon_1, \varepsilon_2, \varepsilon_3 \rbrace) & = \lbrace \varepsilon_1, \varepsilon_2, \varepsilon_3 \rbrace  \\
+		s_{\varepsilon_1 - \varepsilon_3} \circ s_{\varepsilon_2 - \varepsilon_3}(\lbrace \varepsilon_1, \varepsilon_2, \varepsilon_3 \rbrace) & = \lbrace \varepsilon_3, \varepsilon_1, \varepsilon_2 \rbrace  \\
+		s_{\varepsilon_2 - \varepsilon_3} \circ s_{\varepsilon_1 - \varepsilon_3}(\lbrace \varepsilon_1, \varepsilon_2, \varepsilon_3 \rbrace) & = \lbrace \varepsilon_2, \varepsilon_3, \varepsilon_1 \rbrace.
+	\end{align*}
+	Thus $S_3 \subseteq W(R)$, so $W(R) \cong S_3$ as sets.
+	The mapping between elements of $W(R)$ and $S_3$ that we have defined here is also a group homomorphism since the operations in both cases are composition, so this is in fact a group isomorphism $W(R) \cong S_3$.
 \end{proof}
 
 \begin{ex}
@@ -116,7 +151,7 @@
 	In particular, it is a proper subset of $E$.
 \end{ex}
 \begin{proof}
-
+	If $U_1 = U_2 = \cdots = U_n$, then $\bigcup_{i=1}^n U_i = U_1$ which is a subspace, so we should specify that at least two of the $U_i$ ought to be distinct (though not disjoint because they all contain $0$) for the statement to hold.
 \end{proof}
 
 \begin{ex}
@@ -129,7 +164,66 @@
 	One says $\check{R}$ is the dual root system to $R$.
 \end{ex}
 \begin{proof}
+	(R1) Since $\check{R}$ and $R$ are the same size and $R$ is finite, $\check{R}$ is finite.
+	Also, since each element of $\check{R}$ is a scalar multiple of the corresponding element in $R$, $\mathrm{span}(\check{R}) = \mathrm{span}(R) = E$.
+	Since $2/(\alpha,\alpha)$ is nonzero for every $\alpha \in R$, all the elements of $\check{R}$ are nonzero.
 
+	(R2) Given $\alpha \in R$ (so that $2\alpha/(\alpha,\alpha) \in \check{R}$), we first see that $\gamma \in \check{R}$ implies $-\gamma \in \check{R}$, since \begin{align*}
+		-\frac{2\alpha}{(\alpha, \alpha)} & = \frac{2(-\alpha)}{(-\alpha, -\alpha)}
+	\end{align*}
+	and $-\alpha \in R$ since $R$ is a root system.
+	Now if $c$ is a scalar and $c(2\alpha/(\alpha,\alpha))\in \check{R}$, then there is some $\beta \in R$ such that \begin{align*}
+		\frac{2\beta}{(\beta,\beta)} & = c\frac{2\alpha}{(\alpha, \alpha)}.
+	\end{align*}
+	This implies that \begin{equation*}
+		\beta = \frac{c(\beta, \beta)}{(\alpha, \alpha)} \alpha,
+	\end{equation*}
+	or in other words, $\beta$ is a multiple of $\alpha$.
+	Since $\beta \in R$, we must have $\beta = \alpha$ or $\beta = -\alpha$.
+	In the former case, $c = 1$.
+	In the latter, $c = -1$.
+	Thus the only scalar multiples of $\gamma \in \check{R}$ are $\gamma$ and $-\gamma$ as desired.
+
+	(R3) Let $v = 2\alpha/(\alpha,\alpha) \in \check{R}$ and $x = 2\beta/(\beta, \beta) \in \check{R}$.
+	First notice that since $v$ is a scalar multiple of $\alpha$, $s_v = s_\alpha$.
+	Then \begin{align*}
+		s_v(x) & = s_\alpha(x)                                                                      \\
+		& = x - \frac{2(x, v)}{(v,v)}v                                                       \\
+		& = \frac{2\beta}{(\beta,\beta)} - \frac{2(\frac{2\beta}{(\beta,\beta)}, v)}{(v,v)}v \\
+		& = \frac{2\beta}{(\beta,\beta)} - \frac{2\frac{2}{(\beta,\beta)}(\beta, v)}{(v,v)}v \\
+		& = \frac{2}{(\beta,\beta)}\left( \beta - \frac{2(\beta,v)}{(v,v)}v \right)          \\
+		& = \frac{2}{(\beta,\beta)}s_v(\beta)                                                \\
+		& = \frac{2s_v(\beta)}{(\beta,\beta)} \in \check{R},
+	\end{align*}
+	where the final inclusion follows from the fact that $s_v(\beta) \in R$ since $R$ is a root system.
+
+	(R4) Let $\alpha, \beta \in R$.
+	Then \begin{align*}
+		\left\langle \frac{2\alpha}{(\alpha,\alpha)}, \frac{2\beta}{(\beta,\beta)} \right\rangle & = \frac{2 \left( \frac{2\alpha}{(\alpha,\alpha)}, \frac{2\beta}{(\beta,\beta)} \right)}{\left( \frac{2\beta}{(\beta,\beta)},\frac{2\beta}{(\beta,\beta)} \right)} \\
+		& = \frac{\frac{8}{(\alpha,\alpha)(\beta,\beta)} \left( \alpha, \beta \right)}{\frac{4}{(\beta,\beta)^2}\left( \beta,\beta \right)}                                 \\
+		& = \frac{2(\beta,\beta) \left( \alpha, \beta \right)}{(\alpha,\alpha)\left( \beta,\beta \right)}                                                                   \\
+		& = \frac{2 \left( \alpha, \beta \right)}{(\alpha,\alpha)}                                                                                                          \\
+		& = \frac{2 \left( \beta, \alpha \right)}{(\alpha,\alpha)}                                                                                                          \\
+		& = \langle \beta, \alpha \rangle \in \mathbb{Z}
+	\end{align*}
+	as desired.
+
+	Now suppose we have a base $B = \lbrace \beta_1, \dots, \beta_n \rbrace$ of $R$.
+	Then \begin{equation*}
+		\check{B} = \left\lbrace \check{\beta_i} =\frac{2\beta_i}{(\beta_i,\beta_i)} : 1 \leq i \leq n \right\rbrace
+	\end{equation*}
+	is a base of $\check{R}$ due to the facts that $\mathrm{span}(B)=\mathrm{span}(\check{B})$ (since the elements of $\check{B}$ are the scalar multiples of the elements of $B$) and the positivity of the coefficients in the basis representations of elements of $\check{R}$ is preserved because the elements of $\check{B}$ are \textit{positive} scalar multiples of those in $B$.
+
+	The $ij$-th entry of the Cartan matrix of $R$ is then $\langle \beta_i, \beta_j \rangle$, and the $ji$-th entry of the Cartan matrix of $\check{R}$ is \begin{align*}
+		\langle \check{\beta_j}, \check{\beta_i} \rangle & = \left\langle \frac{2\beta_j}{(\beta_j,\beta_j)}, \frac{2\beta_i}{(\beta_i,\beta_i)} \right\rangle \\
+    & = \frac{2\left( \frac{2\beta_j}{(\beta_j,\beta_j)}, \frac{2\beta_i}{(\beta_i,\beta_i)} \right)}{\left( \frac{2\beta_i}{(\beta_i,\beta_i)}, \frac{2\beta_i}{(\beta_i,\beta_i)} \right)} \\
+    & = \frac{\frac{8}{(\beta_j,\beta_j)(\beta_i,\beta_i)}(\beta_j,\beta_i)}{\frac{4}{(\beta_i,\beta_i)^2}(\beta_i,\beta_i)} \\
+    & = \frac{\frac{2}{(\beta_j,\beta_j)}(\beta_j,\beta_i)}{\frac{1}{(\beta_i,\beta_i)}(\beta_i,\beta_i)} \\
+		& = \frac{2(\beta_j,\beta_i)}{(\beta_j,\beta_j)}                                                      \\
+		& = \frac{2(\beta_i,\beta_j)}{(\beta_j,\beta_j)}                                                      \\
+		& = \langle \beta_i, \beta_j \rangle,
+	\end{align*}
+  which is the $ij$-th entry of the Cartan matrix of $R$, so indeed the Cartan matrix of $\check{R}$ is the transpose of that of $R$.
 \end{proof}
 
 \end{document}

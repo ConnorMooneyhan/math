@@ -1,0 +1,166 @@
+\documentclass[12pt]{article}
+\usepackage{amsfonts,amsthm,amsmath,amssymb,mathtools}
+\usepackage{mathrsfs}
+\usepackage{enumitem}
+\usepackage{geometry}
+\IfFileExists{mlmodern.sty}{
+    \usepackage{mlmodern}
+}{}
+
+\geometry{letterpaper, portrait, margin=1in}
+
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\Fin}{Fin}
+
+\theoremstyle{definition}
+\newtheorem{ex}{Problem}
+\newtheorem*{rmk}{Remark}
+
+\title{Functional Analysis --- Midterm 2 Corrections}
+\author{Connor Mooneyhan}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{ex}
+	Show that the operator $W : \ell^2 \to \ell^2$ given by \begin{equation*}
+		W(x_1, x_2, x_3, \dots) = \left(\frac{x_2}{2}, \frac{x_4}{4}, \frac{x_6}{6}, \dots\right)
+	\end{equation*}
+	is compact.
+\end{ex}
+\begin{proof}
+  We approximate $W$ by finite rank operators.
+  For each $n \geq 1$, define $W_n : \ell^2 \to \ell^2$ by \begin{equation*}
+    W_n(x_1, x_2, x_3, \dots) = \left(\frac{x_2}{2}, \frac{x_4}{4}, \dots, \frac{x_{2n}}{2n}, 0, 0, \dots\right).
+  \end{equation*}
+  The $k$-th coordinate of $Wx$ is $x_{2k}/(2k)$, so for any $x \in \ell^2$, \begin{equation*}
+    \|Wx\|_{\ell^2}^2 = \sum_{k=1}^\infty \frac{|x_{2k}|^2}{(2k)^2} \leq \frac{1}{4}\sum_{k=1}^\infty |x_{2k}|^2 \leq \frac{1}{4}\|x\|_{\ell^2}^2,
+  \end{equation*}
+  so $W$ is bounded (in particular, well defined), and the same computation shows each $W_n$ is bounded.
+  Since $\im W_n \subseteq \spn\lbrace e_1, \dots, e_n\rbrace$, each $W_n$ is a bounded finite rank operator, hence compact.
+
+  Now for any $x \in \ell^2$, \begin{equation*}
+    \|(W - W_n)x\|_{\ell^2}^2 = \sum_{k=n+1}^\infty \frac{|x_{2k}|^2}{(2k)^2} \leq \frac{1}{(2(n+1))^2}\sum_{k=n+1}^\infty |x_{2k}|^2 \leq \frac{1}{4(n+1)^2}\|x\|_{\ell^2}^2,
+  \end{equation*}
+  so \begin{equation*}
+    \|W - W_n\|_{\mathrm{op}} \leq \frac{1}{2(n+1)} \xrightarrow{n \to \infty} 0.
+  \end{equation*}
+  Thus $W$ is an operator-norm limit of compact operators.
+  Since the compact operators form a closed subspace of $\mathcal{B}(\ell^2)$, $W$ is compact.
+\end{proof}
+\begin{rmk}
+  Alternatively, $W = DE$, where $E(x_1, x_2, \dots) = (x_2, x_4, x_6, \dots)$ is bounded with $\|E\|_{\mathrm{op}} \leq 1$ and $D(y_1, y_2, \dots) = (y_1/2, y_2/4, y_3/6, \dots)$ is diagonal with entries $1/(2k) \to 0$, hence compact.
+  Compact operators form an ideal, so $W = DE$ is compact.
+\end{rmk}
+
+\begin{ex}
+	Let $\lbrace e_n \rbrace_{n \in \mathbb{N}}$ be an orthonormal basis of a Hilbert space $H$.
+	Show that \begin{equation*}
+		S = \spn\lbrace e_n - e_{n+1} : n = 1, 2, \dots \rbrace
+	\end{equation*}
+	is dense in $H$.
+\end{ex}
+\begin{proof}
+  Since $\overline{S} = (S^\perp)^\perp$, it suffices to show that $S^\perp = \lbrace 0 \rbrace$, because then $\overline{S} = \lbrace 0 \rbrace^\perp = H$.
+
+  Let $x \in S^\perp$.
+  Then in particular $x \perp e_n - e_{n+1}$ for every $n$, so \begin{equation*}
+    0 = \langle x, e_n - e_{n+1} \rangle = \langle x, e_n \rangle - \langle x, e_{n+1} \rangle \qquad \text{for all } n \geq 1.
+  \end{equation*}
+  Thus $\langle x, e_{n+1} \rangle = \langle x, e_n \rangle$ for all $n$, and by induction $\langle x, e_n \rangle = \langle x, e_1 \rangle \eqqcolon c$ for all $n$.
+  By Bessel's inequality, \begin{equation*}
+    \sum_{n=1}^N |c|^2 \leq \sum_{n=1}^\infty |\langle x, e_n \rangle|^2 \leq \|x\|^2 < \infty \qquad \text{for all } N,
+  \end{equation*}
+  i.e., $N|c|^2 \leq \|x\|^2$ for all $N$, which forces $c = 0$.
+  Therefore $\langle x, e_n \rangle = 0$ for all $n$, i.e., $x \perp e_n$ for every basis vector.
+  Since $\lbrace e_n \rbrace$ is an orthonormal basis, $x = 0$.
+  Hence $S^\perp = \lbrace 0 \rbrace$ and $\overline{S} = H$, as desired.
+\end{proof}
+\begin{rmk}
+  The direct approach (showing $e_i \in \overline{S}$) can also be made to work, but not with the telescoping series $\sum_{j \geq 0}(e_{i+j} - e_{i+j+1})$: its partial sums are $e_i - e_{i+N+1}$, which stay at distance $\|e_{i+N+1}\| = 1$ from $e_i$, so the series does not converge to $e_i$.
+  Instead, note that $S$ is exactly the set of finite combinations $\sum a_n e_n$ with $\sum a_n = 0$.
+  So $s_N \coloneqq e_1 - \frac{1}{N}(e_1 + \dots + e_N) \in S$, and \begin{equation*}
+    \|e_1 - s_N\| = \frac{1}{N}\|e_1 + \dots + e_N\| = \frac{\sqrt{N}}{N} = \frac{1}{\sqrt{N}} \to 0,
+  \end{equation*}
+  so $e_1 \in \overline{S}$ (and likewise every $e_i$).
+  Spreading the ``$-1$'' over many basis vectors is what makes the error small.
+\end{rmk}
+
+\begin{ex}
+	Let $T : L^2[-1, 1] \to L^2[-1, 1]$ be the integral operator \begin{equation*}
+		(Tf)(t) = \int_{-1}^1 (1 + ts) f(s) \, ds.
+	\end{equation*}
+	Find the point spectrum $\sigma_p(T)$.
+\end{ex}
+\begin{proof}
+  The variable of integration is $s$, so $t$ comes out of the integral: \begin{equation*}
+    (Tf)(t) = \int_{-1}^1 f(s) \, ds + t\int_{-1}^1 s f(s) \, ds,
+  \end{equation*}
+  where both integrals are just numbers, since they are integrals of continuous functions over $[-1, 1]$.
+  Thus $\im T \subseteq \spn\lbrace 1, t \rbrace$; in particular $T$ has rank at most $2$.
+  We look for $\lambda$ such that $Tf = \lambda f$ has a solution $f \neq 0$.
+
+  \textit{Case $\lambda = 0$.}
+  Let $f(s) = 3s^2 - 1 \neq 0$.
+  Then \begin{equation*}
+    \int_{-1}^1 (3s^2 - 1) \, ds = 2 - 2 = 0 \qquad \text{and} \qquad \int_{-1}^1 s(3s^2 - 1) \, ds = 0
+  \end{equation*}
+  (the second integrand is odd), so $Tf = 0$ and $0 \in \sigma_p(T)$.
+  (In fact $\ker T = \lbrace 1, t \rbrace^\perp$ is infinite-dimensional, as it must be for a finite rank operator on an infinite-dimensional space.)
+
+  \textit{Case $\lambda \neq 0$.}
+  If $Tf = \lambda f$, then $f = \frac{1}{\lambda}Tf \in \im T \subseteq \spn\lbrace 1, t \rbrace$, so $f(t) = a + bt$ with $a, b$ not both $0$.
+  We compute \begin{equation*}
+    \int_{-1}^1 (a + bs) \, ds = 2a, \qquad \int_{-1}^1 s(a + bs) \, ds = \frac{2b}{3},
+  \end{equation*}
+  so $T(a + bt) = 2a + \frac{2b}{3}t$.
+  Since $1$ and $t$ are linearly independent, $Tf = \lambda f$ becomes \begin{equation*}
+    (\lambda - 2)a = 0 \qquad \text{and} \qquad \left(\lambda - \tfrac{2}{3}\right)b = 0.
+  \end{equation*}
+  If $a \neq 0$, then $\lambda = 2$, so $b = 0$; if $a = 0$, then $b \neq 0$, so $\lambda = \frac{2}{3}$.
+  Conversely, $T1 = 2 \cdot 1$ and $Tt = \frac{2}{3}t$, so both values occur.
+
+  Therefore \begin{equation*}
+    \sigma_p(T) = \left\lbrace 0, \tfrac{2}{3}, 2 \right\rbrace,
+  \end{equation*}
+  with eigenfunctions $1$ (for $2$), $t$ (for $\frac{2}{3}$), and $\lbrace 1, t \rbrace^\perp$ (for $0$).
+\end{proof}
+\begin{rmk}
+  Sanity check: $Tf = \langle f, 1 \rangle 1 + \langle f, t \rangle t$ with $1 \perp t$ in $L^2[-1,1]$, so $T$ is self-adjoint with eigenvalues $\|1\|^2 = 2$ and $\|t\|^2 = \frac{2}{3}$, which are real as they should be.
+\end{rmk}
+
+\begin{ex}
+	Let $V : L^2[0, 1] \to L^2[0, 1]$ be the Volterra operator $(Vf)(x) \coloneqq \int_0^x f(t) \, dt$.
+	Assume that $V$ is compact.
+	Show that for each $g \in L^2[0, 1]$, the equation \begin{equation*}
+		f(x) - 2\int_0^x f(t) \, dt = g(x)
+	\end{equation*}
+	has a unique solution $f \in L^2[0, 1]$.
+\end{ex}
+\begin{proof}
+  The equation is $f - 2Vf = g$, i.e., \begin{equation*}
+    \left(V - \tfrac{1}{2}\right)f = -\tfrac{1}{2}g.
+  \end{equation*}
+  So it suffices to show that $V - \frac{1}{2}$ is invertible.
+  Since $V$ is compact, the Fredholm alternative gives $\sigma(V) \setminus \lbrace 0 \rbrace \subseteq \sigma_p(V)$.
+  As $\frac{1}{2} \neq 0$, it is enough to show $\frac{1}{2} \notin \sigma_p(V)$, i.e., that $Vf = \frac{1}{2}f$ has no nonzero solution.
+
+  Suppose $Vf = \frac{1}{2}f$, i.e., $f = 2Vf$.
+  Since $f$ is continuous, the fundamental theorem of calculus tells us that $Vf$ is $C^1$ with $(Vf)' = f$.
+  Hence $f = 2Vf$ is $C^1$ with \begin{equation*}
+    f' = 2f \qquad \text{and} \qquad f(0) = 2(Vf)(0) = 0.
+  \end{equation*}
+  The solutions of $f' = 2f$ are $f(x) = ce^{2x}$, and $f(0) = 0$ forces $c = 0$, so $f = 0$.
+  Thus $\frac{1}{2} \notin \sigma_p(V)$.
+
+  By the Fredholm alternative, $\frac{1}{2} \notin \sigma(V)$, so $V - \frac{1}{2}$ is invertible, and $f = -\frac{1}{2}\left(V - \frac{1}{2}\right)^{-1}g$ is the unique solution.
+\end{proof}
+\begin{rmk}
+  One can check that the solution is $f(x) = g(x) + 2\int_0^x e^{2(x - t)}g(t) \, dt$, but the point of the problem is that the Fredholm alternative gives existence and uniqueness without having to find this formula.
+\end{rmk}
+
+\end{document}

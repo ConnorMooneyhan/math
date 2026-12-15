@@ -2105,4 +2105,1069 @@ Let $H$ be a Hilbert space and $T \in \cB(H)$.
 	$R^* = L$.
 \end{ex}
 
+
+\section{Spectra of adjoints}
+
+Throughout, $H$ is a Hilbert space and $T \in \cB(H)$.
+
+\begin{prop}
+	$\sigma_c(T) = \overline{\sigma_c(T^*)}$ (the conjugate).
+\end{prop}
+\begin{proof}
+	\begin{equation*}
+		\lambda \in \sigma_c(T) \iff \begin{cases} \ker(T-\lambda) = \lbrace 0 \rbrace \\ \overline{\Im(T-\lambda)} = H \\ T - \lambda \text{ not surjective} \end{cases}
+		\iff \begin{cases} \Im(T^*-\bar\lambda)^\perp = \lbrace 0 \rbrace \\ \ker(T^*-\bar\lambda)^\perp = H \\ T^* - \bar\lambda \text{ not surjective} \end{cases}
+	\end{equation*}
+	by kernel--image duality.
+	The first two lines say $T^* - \bar\lambda$ has dense image and is injective.
+	For the third line: if $T^* - \bar\lambda$ were injective and surjective, it would be invertible (open mapping theorem), and then so would $T - \lambda = (T^* - \bar\lambda)^*$, since $\sigma(T^*) = \overline{\sigma(T)}$.
+	The same argument with $T$ and $T^*$ swapped gives the converse.
+\end{proof}
+
+\begin{prop}
+	$\sigma_r(T) = \overline{\sigma_p(T^*)} \setminus \sigma_p(T)$.
+\end{prop}
+\begin{proof}
+	$\lambda \in \sigma_r(T)$ iff $T - \lambda$ is injective, i.e.\ $\lambda \notin \sigma_p(T)$, and $\overline{\Im(T-\lambda)} \neq H$.
+	Since $\overline{\Im(T-\lambda)} = \ker(T^* - \bar\lambda)^\perp$, the second condition holds iff $\ker(T^* - \bar\lambda) \neq \lbrace 0 \rbrace$, i.e.\ $\bar\lambda \in \sigma_p(T^*)$.
+\end{proof}
+
+\begin{ex}
+	Let $L$ be the left shift and $R = L^*$ the right shift on $\ell^2$.
+	Then $\sigma(L) = \sigma(R) = \lbrace \abs{\lambda} \leq 1 \rbrace$, and:
+	\begin{center}
+	\begin{tikzpicture}[scale=1.0]
+		\draw[pattern=north east lines] (0,0) circle (0.85);
+		\node[fill=white,inner sep=1pt] at (0,0) {$\sigma_p$};
+		\node at (0,-1.25) {$\sigma(L)$};
+		\draw[->] (1.35,0.9) -- (0.68,0.55);
+		\node at (1.6,1.05) {$\sigma_c$};
+		\begin{scope}[xshift=5cm]
+			\draw[pattern=north east lines] (0,0) circle (0.85);
+			\node[fill=white,inner sep=1pt] at (0,0) {$\sigma_r$};
+			\node at (0,-1.25) {$\sigma(R)$};
+			\draw[->] (1.35,0.9) -- (0.68,0.55);
+			\node at (1.6,1.05) {$\sigma_c$};
+		\end{scope}
+	\end{tikzpicture}
+	\end{center}
+	That is, $\sigma_p(L) = \lbrace \abs{\lambda} < 1 \rbrace$ and $\sigma_c(L) = \lbrace \abs{\lambda} = 1 \rbrace$, while $\sigma_p(R) = \emptyset$, so by the propositions $\sigma_r(R) = \overline{\sigma_p(L)} = \lbrace \abs{\lambda} < 1 \rbrace$ and $\sigma_c(R) = \overline{\sigma_c(L)} = \lbrace \abs{\lambda} = 1 \rbrace$.
+\end{ex}
+
+\section{Self-adjoint operators}
+
+\begin{defn}
+	An operator $T \in \cB(H)$ is called \underline{self-adjoint} if $T^* = T$.
+\end{defn}
+
+\begin{thm}
+	If $T : \C^n \to \C^n$ is self-adjoint, then there exists an orthonormal basis $e_1, \dots, e_n$ of $\C^n$ consisting of eigenvectors of $T$.
+\end{thm}
+\begin{proof}
+	Induction on $n$.
+	For $n = 1$ it's true.
+	Take a self-adjoint $T : \C^{n+1} \to \C^{n+1}$.
+
+	\textbf{Claim: } $T$ has an eigenvalue.
+	Consider the characteristic polynomial $P_T(\lambda) := \det(T - \lambda)$.
+	Then $P_T(\lambda_0) = 0$ for some $\lambda_0$ (Fundamental Theorem of Algebra), and therefore there exists a unit vector $v_0 \in \C^{n+1}$ such that $Tv_0 = \lambda_0 v_0$.
+
+	\textbf{Note: } $V = \spn\lbrace v_0 \rbrace^\perp$ is $T$-invariant.
+	Let $w \in V$.
+	Then $\ip{w}{v_0} = 0$, so
+	\begin{equation*}
+		\ip{Tw}{v_0} = \ip{w}{Tv_0} = \bar\lambda_0 \ip{w}{v_0} = 0.
+	\end{equation*}
+	$T|_V$ is still self-adjoint and $\dim V = n$, so the induction hypothesis gives an orthonormal basis of $V$ consisting of eigenvectors of $T$; adding $v_0$ finishes the proof.
+\end{proof}
+
+\section{Integral operators}
+
+\begin{ex}[Kernel operators]
+	Fix $K : [0,1]^2 \to \C$, written $K(t,s)$.
+	Define $T_K : L^2[0,1] \to L^2[0,1]$ by
+	\begin{equation*}
+		(T_K f)(t) = \int_0^1 K(t,s) f(s) \, ds.
+	\end{equation*}
+	For example, the \underline{Hilbert transform} has kernel $K(t,s) = \frac{1}{t-s}$ (up to a constant, with the integral taken in the principal value sense).
+\end{ex}
+
+\begin{ex}
+	Let
+	\begin{equation*}
+		K(t,s) = \begin{cases} 1, & s \leq t \\ -1, & s > t \end{cases}
+		\qquad\qquad
+		\begin{tikzpicture}[scale=1.2,baseline=(c)]
+			\coordinate (c) at (0,0.45);
+			\draw (0,0) rectangle (1,1);
+			\draw (0,0) -- (1,1);
+			\node at (0.27,0.73) {$-1$};
+			\node at (0.73,0.27) {$1$};
+			\node[below] at (0.5,0) {\footnotesize $t$};
+			\node[left] at (0,0.5) {\footnotesize $s$};
+		\end{tikzpicture}
+	\end{equation*}
+	and $(T_K f)(t) = \int_0^1 K(t,s) f(s) \, ds$, $T_K : L^2[0,1] \to L^2[0,1]$.
+	\begin{enumerate}[label=(\roman*),nosep]
+		\item Show $T_K$ is bounded.
+		\item Assuming compactness of $(Vf)(t) = \int_0^t f(s) \, ds$, prove compactness of $T_K$.
+		\item Find $\sigma_p(T_K)$.
+	\end{enumerate}
+
+	(i) Writing $k_t = K(t, \cdot)$, so that $\norm{k_t}_{L^2}^2 = \int_0^1 1 \, ds = 1$,
+	\begin{equation*}
+		\norm{T_K f}_{L^2}^2 = \int_0^1 \abs{\ip{f}{k_t}_{L^2}}^2 \, dt \leq \int_0^1 \norm{k_t}_{L^2}^2 \norm{f}_{L^2}^2 \, dt = \norm{f}_{L^2}^2.
+	\end{equation*}
+
+	(ii)
+	\begin{align*}
+		(T_K f)(t) = \int_0^1 K(t,s) f(s) \, ds &= \int_0^1 \chi_{\lbrace s \leq t \rbrace}(s) f(s) \, ds - \int_0^1 \chi_{\lbrace s > t \rbrace}(s) f(s) \, ds \\
+		&= \int_0^t f(s) \, ds - \int_t^1 f(s) \, ds = ((V - V^*) f)(t) \\
+		&= \int_0^t f - \left( \int_0^1 f - \int_0^t f \right) \\
+		&= 2 \int_0^t f - \left( \int_0^1 f \right) \cdot \mathbf{1}.
+	\end{align*}
+	So $T_K = V - V^*$ is compact, since $V$ is compact and adjoints of compact operators are compact.
+	(Alternatively, $T_K = 2V - \ip{\cdot}{\mathbf{1}} \mathbf{1}$ is compact plus rank one.)
+
+	(iii) Suppose $T_K f = \lambda f$:
+	\begin{equation*}
+		(T_K f)(t) = \int_0^t f(s) \, ds - \int_t^1 f(s) \, ds = \lambda f(t).
+	\end{equation*}
+	If $\lambda = 0$, differentiating gives $2f = 0$, so $0 \notin \sigma_p(T_K)$.
+	If $\lambda \neq 0$, then $f = \frac{1}{\lambda} T_K f$ is continuous, hence differentiable, and differentiating gives
+	\begin{equation*}
+		\frac{2}{\lambda} f(t) = f'(t) \implies f(t) = c e^{(2/\lambda)t}.
+	\end{equation*}
+	Taking $c = 1$ and evaluating at $t = 0$:
+	\begin{align*}
+		-\int_0^1 f(s) \, ds = \lambda f(0) &\implies -\int_0^1 e^{(2/\lambda)s} \, ds = \lambda \\
+		&\implies -\frac{\lambda}{2} e^{(2/\lambda)s} \Big|_0^1 = \lambda \implies -\tfrac{1}{2} \left( e^{2/\lambda} - 1 \right) = 1 \\
+		&\implies e^{2/\lambda} - 1 = -2 \\
+		&\implies e^{2/\lambda} = -1.
+	\end{align*}
+	So $\frac{2}{\lambda} = (2k+1)\pi i$ for some $k \in \mathbb{Z}$, and
+	\begin{equation*}
+		\sigma_p(T_K) = \left\lbrace \frac{2}{(2k+1)\pi i} : k \in \mathbb{Z} \right\rbrace = \left\lbrace \frac{-2i}{(2k+1)\pi} : k \in \mathbb{Z} \right\rbrace.
+	\end{equation*}
+	(These are purely imaginary, as they should be: $K(s,t) = -K(t,s)$, so $T_K^* = -T_K$.)
+\end{ex}
+
+\section{Properties of self-adjoint operators}
+
+Throughout, $H$ is a complex Hilbert space and $T \in \cB(H)$.
+
+\begin{lma}
+	$T$ is self-adjoint $\iff \ip{Tx}{x} \in \R$ for all $x$.
+\end{lma}
+\begin{proof}
+	($\Rightarrow$) $\ip{Tx}{x} = \ip{x}{Tx} = \overline{\ip{Tx}{x}}$.
+
+	($\Leftarrow$) Let $x, y \in H$.
+	Since $\ip{T(x+iy)}{x+iy}$ is real, $\ip{T(x+iy)}{x+iy} = \ip{x+iy}{T(x+iy)}$ (conjugation).
+	Expanding both sides and cancelling the terms $\ip{Tx}{x} = \ip{x}{Tx}$ and $\ip{Ty}{y} = \ip{y}{Ty}$:
+	\begin{align*}
+		i \left( \ip{Ty}{x} - \ip{Tx}{y} \right) &= i \left( \ip{y}{Tx} - \ip{x}{Ty} \right) \\
+		\ip{Ty}{x} + \overline{\ip{Ty}{x}} &= \ip{y}{Tx} + \overline{\ip{y}{Tx}} \\
+		2 \operatorname{Re}(\ip{Ty}{x}) &= 2 \operatorname{Re}(\ip{y}{Tx}) \quad \forall x, y.
+	\end{align*}
+	Because of the quantifiers, we may replace $y$ by $iy$: $\operatorname{Re}(\ip{T(iy)}{x}) = \operatorname{Re}(\ip{iy}{Tx})$, which gives $\operatorname{Im}(\ip{Ty}{x}) = \operatorname{Im}(\ip{y}{Tx})$.
+	So $\ip{Ty}{x} = \ip{y}{Tx}$.
+\end{proof}
+
+\begin{rmk}
+	In particular, every eigenvalue of a self-adjoint operator is real: if $Te = \lambda e$ with $\norm{e} = 1$, then $\lambda = \ip{Te}{e} \in \R$.
+\end{rmk}
+
+\begin{lma}
+	If $\mu, \lambda$ are different eigenvalues of a self-adjoint operator $T$, and $e_\mu$ and $e_\lambda$ are eigenvectors for $\mu, \lambda$ respectively, then $\ip{e_\mu}{e_\lambda} = 0$.
+\end{lma}
+\begin{proof}
+	Since $\lambda$ is real,
+	\begin{equation*}
+		\mu \ip{e_\mu}{e_\lambda} = \ip{\mu e_\mu}{e_\lambda} = \ip{Te_\mu}{e_\lambda} = \ip{e_\mu}{Te_\lambda} = \bar\lambda \ip{e_\mu}{e_\lambda} = \lambda \ip{e_\mu}{e_\lambda}.
+	\end{equation*}
+	So $(\mu - \lambda) \ip{e_\mu}{e_\lambda} = 0$.
+	Since $\mu \neq \lambda$, $\ip{e_\mu}{e_\lambda} = 0$.
+\end{proof}
+
+\begin{thm}
+	Let $T$ be self-adjoint.
+	Then
+	\begin{equation*}
+		\norm{T}_{\mathrm{op}} = \sup_{\norm{x} = 1} \abs{\ip{Tx}{x}}.
+	\end{equation*}
+\end{thm}
+\begin{proof}
+	Let $m = \sup_{\norm{x}=1} \abs{\ip{Tx}{x}}$.
+
+	\textbf{Claim: } $m \leq \norm{T}_{\mathrm{op}}$.
+	\begin{equation*}
+		\abs{\ip{Tx}{x}} \leq \norm{Tx} \cdot \norm{x} \leq \norm{T}_{\mathrm{op}} \norm{x}^2 = \norm{T}_{\mathrm{op}} \quad \text{for } \norm{x} = 1.
+	\end{equation*}
+	Therefore $m \leq \norm{T}_{\mathrm{op}}$.
+
+	\textbf{Claim: } $\norm{T}_{\mathrm{op}} \leq m$.
+	Let $x, y \in H$.
+	Using self-adjointness and then the parallelogram law,
+	\begin{align*}
+		4 \operatorname{Re}(\ip{Tx}{y}) &= \ip{T(x+y)}{x+y} - \ip{T(x-y)}{x-y} \\
+		&\leq m \left( \norm{x+y}^2 + \norm{x-y}^2 \right) \\
+		&= 2m \left( \norm{x}^2 + \norm{y}^2 \right),
+	\end{align*}
+	so
+	\begin{equation*}
+		\operatorname{Re}(\ip{Tx}{y}) \leq \frac{m}{2} \left( \norm{x}^2 + \norm{y}^2 \right) \quad \forall x, y.
+	\end{equation*}
+	Replace $y$ by $e^{i\theta} y$ (for suitable $\theta$) to get
+	\begin{equation*}
+		\abs{\ip{Tx}{y}} \leq \frac{m}{2} \left( \norm{x}^2 + \norm{y}^2 \right).
+	\end{equation*}
+	If $Tx \neq 0$, take $y = \frac{\norm{x}}{\norm{Tx}} Tx$:
+	\begin{equation*}
+		\frac{\norm{x}}{\norm{Tx}} \cdot \norm{Tx}^2 \leq \frac{m}{2} \left( \norm{x}^2 + \norm{x}^2 \right) \implies \norm{Tx} \cdot \norm{x} \leq m \norm{x}^2.
+	\end{equation*}
+	Hence $\norm{Tx} \leq m$ when $\norm{x} = 1$ (trivially also if $Tx = 0$), so $\norm{T}_{\mathrm{op}} \leq m$.
+\end{proof}
+
+\begin{thm}
+	Let $T$ be self-adjoint.
+	If the infimum $\lambda = \inf_{\norm{x}=1} \ip{Tx}{x}$ is attained, then $\lambda$ is an eigenvalue of $T$ and $x_0 = \operatorname{argmin}_{\norm{x}=1} \ip{Tx}{x}$ is an eigenvector.
+	(Replacing $\inf$ with $\sup$ and $\operatorname{argmin}$ with $\operatorname{argmax}$, this holds as well.)
+\end{thm}
+\begin{proof}
+	Assume $\lambda = \ip{Tx_0}{x_0}$ for a unit vector $x_0$.
+	For all $y \in H$ and $s \in \R$,
+	\begin{gather*}
+		\ip{T(x_0 + sy)}{x_0 + sy} \geq \lambda \ip{x_0 + sy}{x_0 + sy} \\
+		\ip{Tx_0}{x_0} + 2s \operatorname{Re}(\ip{Tx_0}{y}) + s^2 \ip{Ty}{y} \geq \lambda \left( \ip{x_0}{x_0} + 2s \operatorname{Re}(\ip{x_0}{y}) + s^2 \ip{y}{y} \right) \\
+		\left( \ip{Tx_0}{x_0} - \lambda \ip{x_0}{x_0} \right) + 2s \operatorname{Re}(\ip{Tx_0 - \lambda x_0}{y}) + s^2 \left( \ip{Ty}{y} - \lambda \ip{y}{y} \right) \geq 0.
+	\end{gather*}
+	This quadratic in $s$ is nonnegative for all $s \in \R$, so its discriminant is nonpositive:
+	\begin{equation*}
+		4 \operatorname{Re}(\ip{Tx_0 - \lambda x_0}{y})^2 - 4 \left( \ip{Ty}{y} - \lambda \ip{y}{y} \right) \underbrace{\left( \ip{Tx_0}{x_0} - \lambda \ip{x_0}{x_0} \right)}_{= 0} \leq 0.
+	\end{equation*}
+	Therefore $\operatorname{Re}(\ip{Tx_0 - \lambda x_0}{y}) = 0$ for all $y$; replacing $y$ by $iy$, $\ip{Tx_0 - \lambda x_0}{y} = 0$ for all $y$.
+	So $Tx_0 = \lambda x_0$.
+\end{proof}
+
+\begin{ex}
+	$(M_t f)(t) = t f(t)$ on $L^2[0,1]$ is self-adjoint but has no eigenvalues.
+	(Here $\inf_{\norm{f}=1} \ip{M_t f}{f} = 0$ is not attained.)
+\end{ex}
+
+\section{The spectral theorem}
+
+Let $H$ be a Hilbert space.
+Two examples to keep in mind:
+\begin{enumerate}[nosep]
+	\item Compact but no eigenvalues: $(Vf)(x) = \int_0^x f(t) \, dt$.
+	If $Vf = \lambda f$ with $\lambda \neq 0$, then $f' = \frac{1}{\lambda} f$ and $f(0) = 0$, so $f = 0$; if $\lambda = 0$, differentiating gives $f = 0$.
+	\item Self-adjoint but no eigenvalues: $M_t : L^2[0,1] \to L^2[0,1]$, $f(t) \mapsto t f(t)$, with $\ip{M_t f}{g}_{L^2} = \ip{f}{M_t g}_{L^2}$.
+\end{enumerate}
+
+\begin{thm}
+	Let $T \neq 0$ be compact and self-adjoint.
+	Then either $\norm{T}_{\mathrm{op}}$ or $-\norm{T}_{\mathrm{op}}$ is an eigenvalue of $T$.
+\end{thm}
+\begin{proof}
+	We know $\norm{T}_{\mathrm{op}} = \sup_{\norm{x}=1} \abs{\ip{Tx}{x}}$.
+	There exists a sequence of unit vectors $\lbrace x_n \rbrace_{n \in \N}$ such that $\abs{\ip{Tx_n}{x_n}} \to \norm{T}_{\mathrm{op}}$.
+	Furthermore, there exists a subsequence of $\lbrace x_n \rbrace$ such that $\ip{Tx_n}{x_n} \to \lambda$, with $\abs{\lambda} = \norm{T}_{\mathrm{op}}$.
+
+	\textbf{Note: } everything is real because $T$ is self-adjoint, so
+	\begin{align*}
+		0 \leq \norm{Tx_n - \lambda x_n}^2 &= \norm{Tx_n}^2 - 2\lambda \ip{Tx_n}{x_n} + \lambda^2 \\
+		&\leq \underbrace{\norm{T}_{\mathrm{op}}^2}_{\lambda^2} - 2\lambda \ip{Tx_n}{x_n} + \lambda^2 \to \lambda^2 - 2\lambda^2 + \lambda^2 = 0.
+	\end{align*}
+	Therefore $Tx_n - \lambda x_n \to 0$.
+	By compactness of $T$, we can pass to a further subsequence such that $Tx_n \to y$, so
+	\begin{equation*}
+		\begin{cases} Tx_n - \lambda x_n \to 0 \\ Tx_n \to y \end{cases} \implies -\lambda x_n \to -y \iff x_n \to \frac{y}{\lambda}
+	\end{equation*}
+	(using $\lambda \neq 0$, since $T \neq 0$).
+
+	\textbf{Note: } $\norm{x_n} = 1 \implies \norm{y} = \abs{\lambda} \implies y \neq 0$.
+
+	Therefore, by continuity of $T$, $T\left( \frac{y}{\lambda} \right) = \lambda \left( \frac{y}{\lambda} \right) \implies Ty = \lambda y$.
+\end{proof}
+
+\begin{ex}
+	$T = \begin{pmatrix} 3 & 0 \\ 0 & -3 \end{pmatrix}$, $\norm{T}_{\mathrm{op}} = 3$.
+	Here both $3$ and $-3$ are eigenvalues.
+\end{ex}
+
+\begin{thm}[Spectral Theorem]
+	Let $T$ be compact and self-adjoint.
+	Then there exist an orthonormal set $\lbrace e_k \rbrace$ and real numbers $\lbrace \lambda_k \rbrace$ such that
+	\begin{equation*}
+		Tx = \sum_k \lambda_k \ip{x}{e_k} e_k,
+	\end{equation*}
+	i.e., each $e_k$ is an eigenvector with eigenvalue $\lambda_k$.
+	Furthermore, if there are infinitely many $\lambda_k$'s, then $\lambda_k \to 0$.
+\end{thm}
+\begin{proof}
+	By the previous theorem, there exist $\lambda_1 \in \R$ and a unit vector $e_1$ such that $Te_1 = \lambda_1 e_1$ and $\norm{T}_{\mathrm{op}} = \abs{\lambda_1}$.
+	Define $E_1 = \spn\lbrace e_1 \rbrace$.
+	Then $H = E_1 \oplus E_1^\perp$.
+	Note that $T|_{E_1^\perp} : E_1^\perp \to E_1^\perp$ (since if $x \in E_1$, $y \in E_1^\perp$, then $\ip{x}{Ty} = \ip{Tx}{y} = 0$).
+
+	Let $T_1 := T|_{E_1^\perp}$.
+	$T_1$ is still compact and self-adjoint.
+	If $T_1 \neq 0$, there exist $\lambda_2 \in \R$ and a unit vector $e_2 \in E_1^\perp$ such that $T_1 e_2 = \lambda_2 e_2$ and $\abs{\lambda_2} = \norm{T_1}_{\mathrm{op}}$.
+	Continuing this way, with $E_n = \spn\lbrace e_1, \dots, e_n \rbrace$ and $T_n = T|_{E_n^\perp}$, either
+	\begin{enumerate}[label=(\roman*),nosep]
+		\item $T_n \equiv 0$ for some $n$, or
+		\item $T_n \not\equiv 0$ for all $n$.
+	\end{enumerate}
+
+	(i) $T_n \equiv 0 \implies Tx = \sum_{k=1}^n \lambda_k \ip{x}{e_k} e_k$.
+	In fact, $H = E_n \oplus E_n^\perp$, but $T|_{E_n^\perp} \equiv 0$.
+	Therefore $T$ and $\sum_{k=1}^n \lambda_k \ip{\cdot}{e_k} e_k$ agree on $E_n$ and $E_n^\perp$.
+
+	(ii) In this case, we claim $\lambda_n \to 0$.
+	If not, then along a subsequence we have $\abs{\lambda_n} \geq \delta$ for some $\delta > 0$ and all $n$.
+	Then for $n \neq m$ in this subsequence,
+	\begin{equation*}
+		\norm{Te_n - Te_m}^2 = \norm{\lambda_n e_n - \lambda_m e_m}^2 = \lambda_n^2 + \lambda_m^2 \geq 2\delta^2 > 0.
+	\end{equation*}
+	Therefore no subsequence of $\lbrace Te_n \rbrace$ can be Cauchy, so none can converge, contradicting compactness.
+
+	\textbf{WTS: } $Tx = \sum_{k=1}^\infty \lambda_k \ip{x}{e_k} e_k$.
+	Let $P_N : H \to E_N^\perp$ be the orthogonal projection, so $P_N(x) = x - \sum_{k=1}^N \ip{x}{e_k} e_k$.
+	Then
+	\begin{align*}
+		\norm{Tx - \sum_{k=1}^N \lambda_k \ip{x}{e_k} e_k} &= \norm{T\Big( \underbrace{x - \sum_{k=1}^N \ip{x}{e_k} e_k}_{\in E_N^\perp} \Big)} = \norm{TP_N(x)} \\
+		&= \norm{T_N P_N(x)} \leq \norm{T_N}_{\mathrm{op}} \norm{x} = \abs{\lambda_{N+1}} \norm{x}.
+	\end{align*}
+	For unit $x$, $\norm{Tx - \sum_{k=1}^N \lambda_k \ip{x}{e_k} e_k} \leq \abs{\lambda_{N+1}} \to 0$.
+\end{proof}
+
+\begin{rmk}
+	The set $\lbrace e_k \rbrace$ is a (Schauder) basis for $\overline{\Im(T)}$; in fact it is an orthonormal basis of $\overline{\Im(T)}$, as $\Im(T) \subset \overline{\spn}\lbrace e_k \rbrace$ by the formula and each $e_k = T(e_k / \lambda_k) \in \Im(T)$.
+\end{rmk}
+
+\begin{rmk}
+	Every eigenvalue $\lambda \neq 0$ of $T$ shows up as one of the $\lambda_k$'s.
+	If not for some $\lambda$, then there exists an eigenvector $u \in H$ for $\lambda$, and by the orthogonality lemma $\ip{u}{e_k} = 0$ for all $k$.
+	But then $\lambda u = Tu = \sum_k \lambda_k \ip{u}{e_k} e_k = 0$, contradicting $\lambda \neq 0$, $u \neq 0$.
+\end{rmk}
+
+\section{Nonlinear functional analysis}
+
+Nonlinear functional analysis is closely tied to the calculus of variations.
+
+\begin{rmk}[Rank--nullity]
+	For $T : \R^n \to \R^m$ linear,
+	\begin{equation*}
+		n = \operatorname{rank}(T) + \operatorname{nullity}(T).
+	\end{equation*}
+	For $f : \R^n \to \R^m$ differentiable, $df(x) : \R^n \to \R^m$ is the matrix of partials.
+\end{rmk}
+
+\noindent Nonlinear version (Sard's Theorem): for $f : \R^n \to \R^m$ nonlinear (and smooth enough), the set of critical values of $f$ has measure zero.
+
+\begin{defn}
+	A point $x \in \R^n$ is \underline{critical} if $df(x)$ is not surjective.
+	An element $y \in \R^m$ is a \underline{regular value} of $f$ if $f^{-1}(y)$ contains no critical points.
+	Otherwise, $y$ is a \underline{critical value}.
+\end{defn}
+
+\noindent Analogy: kernel $\leftrightarrow$ critical values, image $\leftrightarrow$ regular values.
+\begin{equation*}
+	\begin{tikzcd}
+		\boxed{\text{Fin-dim linear alg.}} \arrow[r] \arrow[d] & \boxed{\infty\text{-dim linear alg.}} \arrow[d] \\
+		\boxed{\text{Nonlinear world, f.d.}} \arrow[r] & \boxed{\text{Nonlinear functional analysis}}
+	\end{tikzcd}
+\end{equation*}
+
+\begin{defn}[Quotients]
+	If $V$ is a vector space and $W$ is a subspace, then
+	\begin{equation*}
+		V/W := \lbrace [v] : v \in V \rbrace, \quad \text{where } [v] = \lbrace u : v - u \in W \rbrace.
+	\end{equation*}
+\end{defn}
+
+\begin{rmk}
+	If $W$ is a closed subspace of $V$ and $V$ is normed, we get an induced norm on $V/W$:
+	\begin{equation*}
+		\norm{[v]} = \inf\lbrace \norm{u} : u \in [v] \rbrace.
+	\end{equation*}
+	If $V$ is Banach, so is $V/W$.
+\end{rmk}
+
+\section{Fredholm operators}
+
+Throughout, $X, Y, Z$ are Banach spaces.
+
+\begin{defn}
+	A bounded linear map $T : X \to Y$ is \underline{Fredholm} if:
+	\begin{enumerate}[label=(\roman*),nosep]
+		\item $\dim \ker(T) < \infty$;
+		\item $\dim \operatorname{coker}(T) < \infty$, where $\operatorname{coker}(T) = Y / \Im(T)$.
+	\end{enumerate}
+	Then the \underline{index} of $T$ is $\operatorname{ind}(T) = \dim \ker(T) - \dim \operatorname{coker}(T)$.
+	We write $\operatorname{Fred}(X,Y)$ for the set of Fredholm operators $X \to Y$.
+\end{defn}
+
+\begin{rmk}
+	If $Y = \Im(T) \oplus Y_1$, then $Y_1 \cong Y / \Im(T) = \operatorname{coker}(T)$.
+\end{rmk}
+
+\begin{lma}
+	If $T \in \operatorname{Fred}(X,Y)$, then $\Im(T)$ is closed.
+\end{lma}
+\begin{proof}
+	Write
+	\begin{equation*}
+		T : K \oplus X_1 \to \Im(T) \dotplus Y_1 \qquad (\dotplus \text{ is just an algebraic direct sum}),
+	\end{equation*}
+	where $K = \ker(T)$, $X_1$ is a closed complement of $K$ (which exists since $\dim K < \infty$), and $Y_1$ is a finite-dimensional subspace of $Y$ such that $Y_1 + \Im(T) = Y$ and $Y_1 \cap \Im(T) = \lbrace 0 \rbrace$ (spanned by representatives of a basis of $\operatorname{coker}(T)$).
+	Let $\tilde{T} : X_1 \oplus Y_1 \to Y$ be given by
+	\begin{equation*}
+		\tilde{T}(x_1 + y_1) = Tx_1 + y_1, \qquad \norm{x_1 + y_1}_{X_1 \oplus Y_1} := \norm{x_1}_X + \norm{y_1}_Y.
+	\end{equation*}
+	$X_1 \oplus Y_1$ is Banach, since $X_1$ is closed and $Y_1$ is finite-dimensional.
+
+	\textbf{Claim: } $\tilde{T}$ is bounded and bijective.
+	\begin{equation*}
+		\norm{\tilde{T}(x_1 + y_1)} = \norm{Tx_1 + y_1} \leq \norm{T}_{\mathrm{op}} \norm{x_1}_X + \norm{y_1}_Y \leq C \left( \norm{x_1}_X + \norm{y_1}_Y \right),
+	\end{equation*}
+	where $C = \max\lbrace \norm{T}_{\mathrm{op}}, 1 \rbrace$.
+	Bijectivity follows by construction: if $Tx_1 + y_1 = 0$, then $y_1 \in \Im(T) \cap Y_1 = \lbrace 0 \rbrace$, so $Tx_1 = 0$ and $x_1 \in K \cap X_1 = \lbrace 0 \rbrace$; and $\tilde{T}$ is onto since $T(X_1) = \Im(T)$ and $\Im(T) + Y_1 = Y$.
+
+	The OMT says $\tilde{T}^{-1}$ is bounded:
+	\begin{equation*}
+		\norm{x_1 + y_1} \leq M \norm{\tilde{T}(x_1 + y_1)} = M \norm{Tx_1 + y_1} \quad \forall x_1 \in X_1, y_1 \in Y_1.
+	\end{equation*}
+	In particular $\norm{x_1} \leq M \norm{Tx_1}$, which implies $\Im(T)$ is closed:
+	if $Tx_n \to z$ with $x_n \in X_1$ (we may take $x_n \in X_1$ since $T(X_1) = \Im(T)$), then $\norm{x_n - x_m} \leq M \norm{Tx_n - Tx_m} \to 0$, so $x_n \to x \in X_1$ and $z = Tx \in \Im(T)$.
+\end{proof}
+
+\begin{thm}[Atkinson]
+	Let $T \in \cB(X,Y)$.
+	Then TFAE:
+	\begin{enumerate}[label=(\roman*),nosep]
+		\item $T \in \operatorname{Fred}(X,Y)$.
+		\item There exist $S_1, S_2 \in \cB(Y,X)$ such that $TS_1 - 1_Y \in \cK(Y)$ and $S_2 T - 1_X \in \cK(X)$.
+	\end{enumerate}
+\end{thm}
+
+\noindent Philosophically, $TS$ isn't invertible ($TS - 1 = 0$), but $TS - 1 \approx 0$.
+This is the functional analysis analogue of homotopy equivalence.
+
+\begin{proof}
+	(i) $\Rightarrow$ (ii): As in the lemma, consider
+	\begin{equation*}
+		T : K \oplus X_1 \to \Im(T) \oplus Y_1
+	\end{equation*}
+	(now a topological direct sum, since $\Im(T)$ is closed).
+	$T|_{X_1} : X_1 \to \Im(T)$ is a bounded bijection between Banach spaces, so it has a bounded inverse by the OMT.
+	Define
+	\begin{align*}
+		S : \Im(T) \oplus Y_1 &\to K \oplus X_1 \\
+		z + y_1 &\mapsto 0 + (T|_{X_1})^{-1}(z) \in \cB(Y,X).
+	\end{align*}
+	Then
+	\begin{equation*}
+		TS(z + y_1) = T\left( (T|_{X_1})^{-1}(z) \right) = z = P_{\Im(T)}(z + y_1) = (1_Y - P_{Y_1})(z + y_1).
+	\end{equation*}
+	Therefore $TS = 1_Y - P_{Y_1} \implies TS - 1_Y = -P_{Y_1} \in \cK(Y)$, as $P_{Y_1}$ has finite rank.
+	Similarly,
+	\begin{equation*}
+		ST(k + x_1) = S(Tx_1) = x_1 = P_{X_1}(k + x_1) = (1_X - P_K)(k + x_1),
+	\end{equation*}
+	so $ST = 1_X - P_K$, and therefore $ST - 1_X = -P_K \in \cK(X)$.
+	So $S_1 = S_2 = S$ works.
+
+	(ii) $\Rightarrow$ (i): Write $S_2 T = 1_X + K_1$ and $TS_1 = 1_Y + K_2$ with $K_1, K_2$ compact.
+	Then $\ker(T) \subset \ker(1_X + K_1)$, which is finite-dimensional since $K_1$ is compact.
+	And $\Im(T) \supset \Im(TS_1) = \Im(1_Y + K_2)$, which has finite codimension since $K_2$ is compact (Riesz--Schauder theory: $1 + K$ is Fredholm for $K$ compact; cf.\ the Fredholm alternative).
+	So $\dim \operatorname{coker}(T) \leq \dim \operatorname{coker}(1_Y + K_2) < \infty$.
+\end{proof}
+
+\begin{defn}
+	An operator $S$ satisfying ``$TS - 1$ and $ST - 1$ are compact'' is called a \underline{parametrix} for $T$.
+\end{defn}
+
+\begin{lma}
+	Let $T : X \to Y$ be linear with $\operatorname{rank}(T) < \infty$ and $\operatorname{nullity}(T) < \infty$.
+	Then $\dim X < \infty$.
+\end{lma}
+\begin{proof}
+	Choose a basis $\lbrace Tv_1, \dots, Tv_n \rbrace$ of $\Im(T)$.
+	Choose a basis $\lbrace u_1, \dots, u_m \rbrace$ of $\ker(T)$.
+
+	\textbf{Claim: } $\lbrace u_1, \dots, u_m, v_1, \dots, v_n \rbrace$ is a basis of $X$.
+	Let $x \in X$.
+	Then $Tx = \lambda_1 Tv_1 + \cdots + \lambda_n Tv_n$.
+	Note that $x - \lambda_1 v_1 - \cdots - \lambda_n v_n \in \ker(T)$, so
+	\begin{equation*}
+		x - \lambda_1 v_1 - \cdots - \lambda_n v_n = \mu_1 u_1 + \cdots + \mu_m u_m.
+	\end{equation*}
+	(For $\dim X < \infty$, spanning is all we need.)
+\end{proof}
+
+\begin{prop}
+	If $T \in \operatorname{Fred}(X,Y)$ and $S \in \operatorname{Fred}(Y,Z)$, then $ST \in \operatorname{Fred}(X,Z)$.
+\end{prop}
+\begin{proof}
+	\textbf{Claim: } $\dim \ker(ST) < \infty$.
+	Consider $T : \ker(ST) \to \ker(S)$.
+	\begin{itemize}[nosep]
+		\item $\operatorname{rank}(T|_{\ker(ST)}) \leq \operatorname{nullity}(S) < \infty$.
+		\item $\dim \ker(T|_{\ker(ST)}) \leq \operatorname{nullity}(T) < \infty$.
+	\end{itemize}
+	So the lemma gives $\dim \ker(ST) < \infty$.
+
+	\textbf{Claim: } $\dim \operatorname{coker}(ST) < \infty$.
+	Consider
+	\begin{align*}
+		i : Z / \Im(ST) &\to Z / \Im(S) \\
+		z + \Im(ST) &\mapsto z + \Im(S),
+	\end{align*}
+	well-defined since $\Im(ST) \subset \Im(S)$.
+	Then $\operatorname{rank}(i) \leq \dim Z/\Im(S) = \dim \operatorname{coker}(S) < \infty$, and
+	\begin{equation*}
+		\ker(i) = \lbrace z + \Im(ST) : z \in \Im(S) \rbrace = \lbrace Sy + \Im(ST) : y \in Y \rbrace.
+	\end{equation*}
+	Write $Y = \Im(T) \oplus \spn\lbrace y_1, \dots, y_m \rbrace$.
+
+	\textbf{Claim: } $\lbrace Sy_j + \Im(ST) : j = 1, \dots, m \rbrace$ spans $\ker(i)$.
+	Let $Sy + \Im(ST) \in \ker(i)$.
+	Then $y \in Y \implies y = Tx + \lambda_1 y_1 + \cdots + \lambda_m y_m$.
+	Then $Sy = STx + \lambda_1 Sy_1 + \cdots + \lambda_m Sy_m$, so
+	\begin{equation*}
+		Sy + \Im(ST) = (\lambda_1 Sy_1 + \cdots + \lambda_m Sy_m) + \Im(ST).
+	\end{equation*}
+	So $i$ has finite rank and finite nullity, and the lemma gives $\dim \operatorname{coker}(ST) < \infty$.
+\end{proof}
+
+\begin{prop}
+	Let $\lbrace V_j \rbrace_{j=0}^N$ be finite-dimensional vector spaces and $\lbrace f_j \rbrace_{j=0}^{N-1}$ linear maps $f_j : V_j \to V_{j+1}$:
+	\begin{equation*}
+		0 \to V_0 \xrightarrow{f_0} V_1 \xrightarrow{f_1} \cdots \xrightarrow{f_{N-1}} V_N \to 0. \tag{$\star$}
+	\end{equation*}
+	If the sequence $(\star)$ is exact, i.e.\ $\ker(f_j) = \Im(f_{j-1})$ (with $f_0$ injective and $f_{N-1}$ surjective), then
+	\begin{equation*}
+		\sum_{j=0}^N (-1)^j \dim V_j = 0.
+	\end{equation*}
+\end{prop}
+\begin{proof}
+	Keep applying rank--nullity: with $r_j = \operatorname{rank}(f_j)$ and $r_{-1} = r_N = 0$, exactness gives $\dim V_j = \dim \ker(f_j) + r_j = r_{j-1} + r_j$, and the alternating sum telescopes to $0$.
+\end{proof}
+
+\begin{thm}
+	If $T \in \operatorname{Fred}(X,Y)$ and $S \in \operatorname{Fred}(Y,Z)$, then $\operatorname{ind}(ST) = \operatorname{ind}(S) + \operatorname{ind}(T)$.
+\end{thm}
+\begin{proof}
+	Consider
+	\begin{equation*}
+		0 \to \ker T \xrightarrow{i} \ker ST \xrightarrow{T} \ker S \xrightarrow{q} \operatorname{coker} T \xrightarrow{\bar{S}} \operatorname{coker} ST \xrightarrow{j} \operatorname{coker} S \to 0,
+	\end{equation*}
+	where $i$ is inclusion, $q(y) = y + \Im(T)$, $\bar{S}(y + \Im(T)) = Sy + \Im(ST)$, and $j$ is the map $z + \Im(ST) \mapsto z + \Im(S)$ from the previous proof.
+
+	\textbf{Claim: } This is exact.
+
+	(At $\ker(ST)$): $x \in \ker(T|_{\ker(ST)}) \iff Tx = 0 \iff x \in \ker T \iff x \in \Im(i)$.
+
+	The rest of the cases are similar:
+	\begin{itemize}[nosep]
+		\item (At $\ker S$): $T(\ker ST) = \Im(T) \cap \ker S = \ker(q)$.
+		\item (At $\operatorname{coker} T$): $\bar{S}(y + \Im T) = 0 \iff Sy = STx$ for some $x \iff y - Tx \in \ker S$, i.e.\ $y + \Im T \in \Im(q)$.
+		\item (At $\operatorname{coker} ST$): $\Im(\bar{S}) = \lbrace Sy + \Im(ST) \rbrace = \ker(j)$.
+		\item $i$ is injective and $j$ is surjective.
+	\end{itemize}
+	Taking the alternating sum:
+	\begin{gather*}
+		\operatorname{nullity}(T) - \operatorname{nullity}(ST) + \operatorname{nullity}(S) - \dim \operatorname{coker}(T) + \dim \operatorname{coker}(ST) - \dim \operatorname{coker}(S) = 0 \\
+		\implies \operatorname{ind}(T) + \operatorname{ind}(S) = \operatorname{ind}(ST). \qedhere
+	\end{gather*}
+\end{proof}
+
+\begin{prop}
+	If $K : X \to X$ is compact, then $\operatorname{ind}(1_X - K) = 0$.
+\end{prop}
+
+\noindent (Not proved in class; this is part of the Riesz--Schauder theory of compact operators. In a Hilbert space it says $\dim \ker(1 - K) = \dim \ker(1 - K^*)$, since $\operatorname{coker}(1 - K) \cong \Im(1-K)^\perp = \ker(1 - K^*)$.)
+
+\begin{prop}
+	If $T \in \operatorname{Fred}(X,Y)$ and $S$ is a parametrix of $T$, then $S$ is Fredholm and $\operatorname{ind}(S) = -\operatorname{ind}(T)$.
+\end{prop}
+\begin{proof}
+	$S$ is Fredholm by Atkinson's theorem ($T$ is a parametrix for $S$).
+	With $K := TS - 1$ compact,
+	\begin{align*}
+		\operatorname{ind}(TS) &= \operatorname{ind}(1 + K) \\
+		&= \operatorname{ind}(1 - (-K)) \\
+		&= 0,
+	\end{align*}
+	and $\operatorname{ind}(TS) = \operatorname{ind}(T) + \operatorname{ind}(S)$.
+\end{proof}
+
+\begin{thm}
+	$\operatorname{Fred}(X,Y) \subset \cB(X,Y)$ is open.
+	Furthermore, the index is locally constant on $\operatorname{Fred}(X,Y)$.
+\end{thm}
+\begin{proof}
+	Let $T \in \operatorname{Fred}(X,Y)$ and let $S$ be a parametrix for $T$, with $ST = 1 + K$ and $TS = 1 + \tilde{K}$, $K, \tilde{K}$ compact.
+	Let $\delta = \frac{1}{\norm{S}}$.
+
+	\textbf{Claim: } If $\norm{A} < \delta$, then $S' = (1 + SA)^{-1} S$ is a parametrix for $T + A$ on the left.
+
+	\textbf{Note: } $\norm{SA} < 1 \implies 1 + SA$ is invertible.
+	\begin{align*}
+		S'(T + A) = (1 + SA)^{-1} S(T + A) &= (1 + SA)^{-1}(ST + SA) \\
+		&= (1 + SA)^{-1}(1 + K + SA) \\
+		&= 1 + \underbrace{(1 + SA)^{-1} K}_{\text{compact}}.
+	\end{align*}
+	Similarly, $S'' = S(1 + AS)^{-1}$ is a parametrix on the right ($\norm{AS} < 1$ as well):
+	\begin{equation*}
+		(T + A) S (1 + AS)^{-1} = (TS + AS)(1 + AS)^{-1} = (1 + \tilde{K} + AS)(1 + AS)^{-1} = 1 + \underbrace{\tilde{K}(1 + AS)^{-1}}_{\text{compact}}.
+	\end{equation*}
+	So $T + A$ is Fredholm by Atkinson's theorem, and (the proof of the previous proposition only uses that $(T+A)S'' - 1$ is compact)
+	\begin{align*}
+		\operatorname{ind}(T + A) &= -\operatorname{ind}\left( S(1 + AS)^{-1} \right) \\
+		&= -\left( \operatorname{ind}(S) + \underbrace{\operatorname{ind}\left( (1 + AS)^{-1} \right)}_{=0} \right) \\
+		&= -\operatorname{ind}(S) \\
+		&= \operatorname{ind}(T). \qedhere
+	\end{align*}
+\end{proof}
+
+\begin{rmk}
+	$\operatorname{ind} : \operatorname{Fred}(X,Y) \to \mathbb{Z}$.
+	If $H$ is a separable, infinite-dimensional Hilbert space ($H \cong \ell^2$), then $\operatorname{ind} : \operatorname{Fred}(H) \to \mathbb{Z}$ is surjective, and in fact
+	\begin{equation*}
+		\boxed{\operatorname{ind} : \pi_0(\operatorname{Fred}(H)) \to \mathbb{Z} \text{ is a bijection.}}
+	\end{equation*}
+\end{rmk}
+
+\begin{rmk}
+	Let $X$ be a (compact Hausdorff) space.
+	Then
+	\begin{equation*}
+		\underbrace{[X, \operatorname{Fred}(H)]}_{\substack{\text{homotopy classes of} \\ \text{maps } X \to \operatorname{Fred}(H)}} \cong \underbrace{K^0(X)}_{\substack{\text{(Grothendieck group of)} \\ \text{complex vector bundles on } X}}.
+	\end{equation*}
+	This is Fields medal stuff: index theory, Atiyah.
+\end{rmk}
+
+\begin{cor}
+	If $T \in \operatorname{Fred}(X,Y)$ and $K \in \cB(X,Y)$ is compact, then $T + K \in \operatorname{Fred}(X,Y)$ and $\operatorname{ind}(T + K) = \operatorname{ind}(T)$.
+\end{cor}
+\begin{proof}
+	There exists $S \in \operatorname{Fred}(Y,X)$ such that $TS - 1$ and $ST - 1$ are compact.
+	\begin{equation*}
+		(T + K)S - 1 = \underbrace{(TS - 1)}_{\text{compact}} + \underbrace{KS}_{\text{compact}},
+	\end{equation*}
+	and similarly for $S(T + K) - 1$, so $S$ is a parametrix for $T + K$.
+	Therefore $\operatorname{ind}(T + K) = -\operatorname{ind}(S) = \operatorname{ind}(T)$.
+\end{proof}
+
+\begin{ex}
+	Let
+	\begin{align*}
+		C^2(S^1) &= \lbrace f : [0,1] \to \R \mid f'' \text{ exists and is continuous; } f^{(k)}(0) = f^{(k)}(1), \ k = 0, 1, 2 \rbrace, \\
+		C^0(S^1) &= \lbrace f : [0,1] \to \R \mid f \text{ continuous, } f(0) = f(1) \rbrace,
+	\end{align*}
+	(and similarly $C^1(S^1)$), with the norms $\norm{f}_{C^k} = \sum_{j \leq k} \norm{f^{(j)}}_\infty$, and
+	\begin{align*}
+		\mathcal{L} : C^2(S^1) &\to C^0(S^1) \\
+		f &\mapsto -f'' + qf,
+	\end{align*}
+	where $q$ is a positive, continuous, periodic function.
+
+	\textbf{Problem: } Solve $-f'' + qf = g$ for $g \in C^0(S^1)$.
+
+	\textbf{Claim: } $\frac{d}{dx} : C^1(S^1) \to C^0(S^1)$ is Fredholm of index $0$.
+	\begin{itemize}[nosep]
+		\item $\ker\left( \frac{d}{dx} \right) = \lbrace \text{constants} \rbrace$ (1-dimensional).
+		\item $\Im\left( \frac{d}{dx} \right) = \lbrace g : S^1 \to \R \mid \int_0^1 g(x) \, dx = 0 \rbrace$, which has codimension $1$ in $C^0(S^1)$.
+		($\subseteq$): $\int_0^1 f' = f(1) - f(0) = 0$.
+		($\supseteq$): Define $G(x) := \int_0^x g(t) \, dt$.
+		Note $G(1) = G(0)$ and $G'(x) = g(x)$, so $G \in C^1(S^1)$.
+	\end{itemize}
+	The same argument shows $\frac{d}{dx} : C^2(S^1) \to C^1(S^1)$ is Fredholm of index $0$, so
+	\begin{equation*}
+		\operatorname{ind}\left( \tfrac{d^2}{dx^2} \right) = \operatorname{ind}\left( \tfrac{d}{dx} \right) + \operatorname{ind}\left( \tfrac{d}{dx} \right) = 0.
+	\end{equation*}
+	The map
+	\begin{align*}
+		j : C^2(S^1) &\to C^0(S^1) \\
+		f &\mapsto f
+	\end{align*}
+	is compact by Arzel\`a--Ascoli.
+	The map
+	\begin{align*}
+		M_q : C^0(S^1) &\to C^0(S^1) \\
+		f &\mapsto qf
+	\end{align*}
+	is bounded.
+	Therefore $\mathcal{L} = -\frac{d^2}{dx^2} + M_q \circ j : C^2(S^1) \to C^0(S^1)$ is Fredholm, index zero, by the corollary.
+
+	If $f \in \ker(\mathcal{L})$, then $\mathcal{L}(f) = -f'' + qf = 0$, so (integrating by parts, using periodicity)
+	\begin{equation*}
+		-\int_0^1 f f'' + \int_0^1 q f^2 = 0 \implies \int_0^1 (f')^2 + \int_0^1 q f^2 = 0 \implies f \equiv 0.
+	\end{equation*}
+	Fredholm alternative: since $\operatorname{ind}(\mathcal{L}) = 0$ and $\ker(\mathcal{L}) = 0$, also $\operatorname{coker}(\mathcal{L}) = 0$, so $\mathcal{L}$ is bijective: $-f'' + qf = g$ has a unique solution for every $g \in C^0(S^1)$.
+\end{ex}
+
+\begin{ex}
+	Fix $T \in \operatorname{Fred}(X,Y)$, $A \in \cB(X,Y)$.
+	Choose closed subspaces $X_1 \subseteq X$, $Y_1 \subseteq Y$ such that
+	\begin{equation*}
+		X = X_1 \oplus K, \quad K = \ker(T), \qquad Y = \Im(T) \oplus Y_1.
+	\end{equation*}
+\end{ex}
+
+\begin{thm}
+	If $\norm{A}_{\mathrm{op}}$ is sufficiently small, there are isomorphisms $L_1 : X \to X$, $L_2 : Y \to Y$ such that
+	\begin{equation*}
+		L_2 (T + A) L_1^{-1} = \begin{pmatrix} G & 0 \\ 0 & D \end{pmatrix},
+	\end{equation*}
+	where $G : X_1 \to \Im(T)$, $D : K \to Y_1$, with $G$ invertible:
+	\begin{equation*}
+		\begin{tikzcd}[ampersand replacement=\&, column sep=large]
+			X_1 \oplus K \arrow[r, "T+A"] \& \Im(T) \oplus Y_1 \arrow[d, "L_2"] \\
+			X_1 \oplus K \arrow[u, "L_1^{-1}"] \arrow[r, "\left(\begin{smallmatrix} G \& 0 \\ 0 \& D \end{smallmatrix}\right)"'] \& \Im(T) \oplus Y_1
+		\end{tikzcd}
+	\end{equation*}
+\end{thm}
+\begin{proof}
+	Write
+	\begin{equation*}
+		T = \begin{pmatrix} T_1 & 0 \\ 0 & 0 \end{pmatrix}, \quad \text{where } T_1 = T|_{X_1} : X_1 \to \Im(T),
+	\end{equation*}
+	and
+	\begin{equation*}
+		T + A = \begin{pmatrix} T_1 + A_{11} & A_{12} \\ A_{21} & A_{22} \end{pmatrix}, \quad \text{where }
+		\begin{aligned}
+			A_{11} &: X_1 \to \Im(T), & A_{12} &: K \to \Im(T), \\
+			A_{21} &: X_1 \to Y_1, & A_{22} &: K \to Y_1,
+		\end{aligned}
+	\end{equation*}
+	e.g.\ $A_{11} = P_{\Im(T)} A|_{X_1}$.
+	Note $T_1$ is invertible (OMT), so if $A_{11}$ is small (e.g.\ $\norm{A_{11}} < \norm{T_1^{-1}}^{-1}$), then $T_1 + A_{11}$ is invertible.
+	Let $G := T_1 + A_{11}$.
+	Let $x_1 + k \in X_1 \oplus K$.
+	\begin{equation*}
+		\begin{pmatrix} G & A_{12} \\ A_{21} & A_{22} \end{pmatrix} \begin{pmatrix} x_1 \\ k \end{pmatrix} = \begin{pmatrix} Gx_1 + A_{12}k \\ A_{21}x_1 + A_{22}k \end{pmatrix} = \begin{pmatrix} r \\ y_1 \end{pmatrix}
+		\iff \begin{cases} x_1 = G^{-1}(r - A_{12}k) \\ \underbrace{(A_{22} - A_{21}G^{-1}A_{12})}_{D} k = y_1 - A_{21}G^{-1}r. \end{cases}
+	\end{equation*}
+	So $D : K \to Y_1$.
+	If $\begin{pmatrix} x_1 \\ k \end{pmatrix} \in \ker(T + A)$, then
+	\begin{equation*}
+		\begin{cases} x_1 = -G^{-1}A_{12}k \\ Dk = 0 \end{cases} \iff \begin{pmatrix} x_1 \\ k \end{pmatrix} = \begin{pmatrix} -G^{-1}A_{12}k \\ k \end{pmatrix}, \ k \in \ker(D).
+	\end{equation*}
+	So
+	\begin{equation*}
+		\ker(T + A) = \left\lbrace \begin{pmatrix} -G^{-1}A_{12}k \\ k \end{pmatrix} : k \in \ker(D) \right\rbrace, \qquad \dim \ker(T + A) = \dim \ker(D) < \infty.
+	\end{equation*}
+	Finally,
+	\begin{equation*}
+		\underbrace{\begin{pmatrix} 1 & 0 \\ \Phi & 1 \end{pmatrix}}_{L_2} \underbrace{\begin{pmatrix} G & A_{12} \\ A_{21} & A_{22} \end{pmatrix}}_{T + A} \underbrace{\begin{pmatrix} 1 & \Psi \\ 0 & 1 \end{pmatrix}}_{L_1^{-1}} = \begin{pmatrix} G & 0 \\ 0 & D \end{pmatrix},
+		\qquad \Psi = -G^{-1}A_{12}, \quad \Phi = -A_{21}G^{-1}. \qedhere
+	\end{equation*}
+\end{proof}
+
+\begin{rmk}
+	``A Fredholm map is essentially, once you kill the invertible part, a map between finite-dimensional spaces.''
+	Indeed, $D : K \to Y_1$ is a map between finite-dimensional spaces, and $\operatorname{ind}(T + A) = \operatorname{ind}(D) = \dim K - \dim Y_1 = \operatorname{ind}(T)$.
+\end{rmk}
+
+\section{Derivatives in Banach spaces}
+
+\begin{qn}
+	How does one extend the derivative to Banach spaces?
+\end{qn}
+
+Let $X, Y$ be Banach, $U \subseteq X$ open, $x_0 \in U$.
+Let $F : U \subseteq X \to Y$, not necessarily linear.
+
+\begin{defn}
+	We say $F$ is \underline{differentiable at $x_0$} if there exists $L \in \cB(X,Y)$ such that
+	\begin{equation*}
+		\lim_{h \to 0} \frac{\norm{F(x_0 + h) - F(x_0) - L(h)}_Y}{\norm{h}_X} = 0.
+	\end{equation*}
+\end{defn}
+
+\begin{rmk}
+	If $L$ exists, it is unique (if $L, L'$ both work, then $\frac{\norm{(L - L')h}}{\norm{h}} \to 0$; taking $h = tv$, $t \to 0$, gives $(L - L')v = 0$).
+	In this case we write $L = DF(x_0)$.
+\end{rmk}
+
+\begin{ex}
+	\begin{align*}
+		\mathrm{Sq} : C^0[0,1] &\to C^0[0,1] \\
+		f &\mapsto f^2.
+	\end{align*}
+	Then $D\mathrm{Sq}(f_0)h = 2f_0h$:
+	\begin{equation*}
+		\lim_{h \to 0} \frac{\norm{(f_0 + h)^2 - f_0^2 - 2f_0h}}{\norm{h}} = \lim_{h \to 0} \frac{\norm{h^2}}{\norm{h}} \leq \lim_{h \to 0} \frac{\norm{h}^2}{\norm{h}} = 0.
+	\end{equation*}
+\end{ex}
+
+\begin{ex}
+	\begin{align*}
+		A : C^1[0,1] &\to C^0[0,1] \\
+		f &\mapsto \sqrt{1 + (f')^2}.
+	\end{align*}
+	Then
+	\begin{equation*}
+		DA(f_0)h = \frac{f_0'}{\sqrt{1 + (f_0')^2}} \cdot h',
+	\end{equation*}
+	as one finds by computing
+	\begin{equation*}
+		\frac{d}{dt}\Big|_{t=0} A(f_0 + th) = \frac{d}{dt}\Big|_{t=0} \sqrt{1 + ((f_0 + th)')^2} = \frac{f_0' h'}{\sqrt{1 + (f_0')^2}}.
+	\end{equation*}
+\end{ex}
+
+\subsection*{Strong vs.\ directional derivatives}
+
+Let $f : U \subseteq X \to Y$, $x_0 \in U$.
+
+\begin{defn}
+	$f$ is \underline{strongly differentiable} at $x_0$ if there exists $L \in \cB(X,Y)$ such that
+	\begin{equation*}
+		0 = \lim_{h \to 0} \frac{\norm{f(x_0 + h) - f(x_0) - L(h)}_Y}{\norm{h}}.
+	\end{equation*}
+\end{defn}
+
+\begin{defn}
+	Fix $v \in X$.
+	The \underline{directional derivative} of $f$ at $x_0$ in the direction of $v$ is
+	\begin{equation*}
+		D_v f(x_0) := \lim_{t \to 0} \frac{f(x_0 + tv) - f(x_0)}{t} \quad (\text{limit in } Y).
+	\end{equation*}
+\end{defn}
+
+\begin{rmk}
+	If both the strong and directional derivatives exist,
+	\begin{equation*}
+		\boxed{D_v f(x_0) = Df(x_0) v.}
+	\end{equation*}
+\end{rmk}
+
+\begin{ex}
+	$f : \R^2 \to \R$,
+	\begin{equation*}
+		f(x,y) = \begin{cases} 1, & \text{if } x = y^2, \ x > 0 \\ 0, & \text{otherwise.} \end{cases}
+	\end{equation*}
+	Then $D_v f(0,0)$ exists and equals $0$ for all $v$ (each line through the origin meets the parabola in at most one point other than the origin, so $f(tv) = 0$ for small $t$).
+	But $f$ is not continuous at $(0,0)$ (take $(y^2, y) \to 0$), so by the next remark $f$ is not strongly differentiable at $(0,0)$.
+\end{ex}
+
+\begin{rmk}
+	If $f$ is differentiable at $x_0$, then it is continuous at $x_0$: for $\norm{h}$ small,
+	\begin{align*}
+		\norm{f(x_0 + h) - f(x_0)} &\leq \norm{f(x_0 + h) - f(x_0) - L(h)} + \norm{L(h)} \\
+		&\leq \norm{h} + \norm{L}_{\mathrm{op}} \norm{h} \to 0.
+	\end{align*}
+\end{rmk}
+
+\begin{defn}
+	Let $f : U \subseteq X \to Y$ be differentiable at every $x \in U$.
+	Then we get a map
+	\begin{align*}
+		Df : U \subseteq X &\to \cB(X,Y) \\
+		x_0 &\mapsto Df(x_0).
+	\end{align*}
+	$f$ is \underline{$C^1$} if $Df$ is continuous.
+\end{defn}
+
+\begin{ex}
+	If $f \in \cB(X,Y)$, then $Df(x_0) = f$ for all $x_0$, i.e., $Df : X \to \cB(X,Y)$ is constant:
+	\begin{equation*}
+		\lim_{h \to 0} \frac{\norm{f(x_0 + h) - f(x_0) - f(h)}}{\norm{h}} = 0.
+	\end{equation*}
+\end{ex}
+
+\begin{ex}[Length]
+	$\mathcal{L} : C^1[a,b] \to \R$, $\mathcal{L}(f) = \int_a^b \sqrt{1 + (f')^2(x)} \, dx$.
+	\begin{align*}
+		D_h \mathcal{L}(f_0) &= \lim_{t \to 0} \frac{\int_a^b \sqrt{1 + (f_0' + th')^2} - \int_a^b \sqrt{1 + (f_0')^2}}{t} = \frac{d}{dt}\Big|_{t=0} \int_a^b \sqrt{1 + (f_0' + th')^2} \, dx \\
+		&= \int_a^b \frac{f_0' h'}{\sqrt{1 + (f_0')^2}} \, dx.
+	\end{align*}
+	$f_0$ is a critical point of $\mathcal{L}$ if $D_h \mathcal{L}(f_0) = 0$ for all $h$ (with $h(a) = h(b) = 0$, so that the endpoints stay fixed).
+\end{ex}
+
+\begin{rmk}
+	$\mathcal{L}$ is differentiable at $f_0$ and $D\mathcal{L}(f_0)h = \int_a^b \frac{f_0' h'}{\sqrt{1 + (f_0')^2}} \, dx$.
+\end{rmk}
+
+\begin{lma}
+	If $\varphi \in C^0[a,b]$ is such that $\int_a^b \varphi h' = 0$ for all $h \in C^1_0[a,b] = \lbrace h \in C^1[a,b] : h(a) = h(b) = 0 \rbrace$, then $\varphi \equiv$ constant.
+\end{lma}
+\begin{proof}
+	Let $c = \frac{1}{b-a} \int_a^b \varphi$.
+	Define $h(x) = \int_a^x (\varphi(s) - c) \, ds$.
+	Note $h(a) = 0$, $h(b) = 0$, and $h$ is $C^1$ since $\varphi$ is $C^0$.
+	By assumption,
+	\begin{align*}
+		0 = \int_a^b \varphi (\varphi - c) \, dx &= \int_a^b (\varphi - c + c)(\varphi - c) \, dx \\
+		&= \int_a^b (\varphi - c)^2 \, dx + c \underbrace{\int_a^b (\varphi - c) \, dx}_{=0} = \int_a^b (\varphi - c)^2 \, dx \implies \varphi \equiv c. \qedhere
+	\end{align*}
+\end{proof}
+
+\begin{ex}[Length, continued]
+	If $f_0$ is a critical point, the lemma with $\varphi = \frac{f_0'}{\sqrt{1 + (f_0')^2}}$ gives $\varphi = c$, so
+	\begin{align*}
+		f_0' &= c\sqrt{1 + (f_0')^2} \\
+		(f_0')^2 &= c^2 \left( 1 + (f_0')^2 \right) \\
+		(f_0')^2 (1 - c^2) &= c^2 \\
+		(f_0')^2 &= \frac{c^2}{1 - c^2}.
+	\end{align*}
+	So $f_0'$ is constant (it is continuous with constant square), and the critical points of length are straight lines.
+\end{ex}
+
+\begin{thm}[Inverse Function Theorem]
+	``Invertible derivative $\implies$ invertible function.''
+	If $f : U \subseteq X \to Y$ is $C^k$ ($k \geq 1$) and such that $Df(x_0) : X \to Y$ is invertible, then $f$ is invertible near $x_0$.
+	Furthermore, the local inverse is also $C^k$.
+\end{thm}
+
+\begin{rmk}[Fun fact]
+	The Nash embedding theorem is well-known but rarely used, but Nash--Moser theory is based around a lemma he used to prove it.
+	The latter connects to Ricci flow and the Poincar\'e conjecture.
+\end{rmk}
+
+\begin{rmk}
+	The IFT is the best you can do up through Banach spaces; beyond that (e.g.\ Fr\'echet spaces) it falls apart, which is what Nash--Moser theory addresses.
+\end{rmk}
+
+\begin{ex}
+	\begin{align*}
+		\mathrm{Sq} : \cB(X) &\to \cB(X) \\
+		L &\mapsto L^2 \ (= L \circ L).
+	\end{align*}
+	Then $D(\mathrm{Sq})(L)H = LH + HL$, so $D(\mathrm{Sq})(1_X)H = 2H$, which is invertible.
+	By the IFT, every linear $L$ close to $1_X$ has a square root: there exists $M \in \cB(X)$ such that $M^2 = L$.
+\end{ex}
+
+\begin{ex}
+	For $f \in C^1(S^1)$, solve $f' + f^2 = g \in C^0(S^1)$.
+	Let
+	\begin{align*}
+		P : C^1(S^1) &\to C^0(S^1) \\
+		f &\mapsto f' + f^2,
+	\end{align*}
+	so we want $P(f) = g \implies f = P^{-1}(g)$.
+	We know $P(1) = 1$.
+	\begin{align*}
+		DP(f_0)h &= h' + 2f_0h, \\
+		DP(1)h &= h' + 2h.
+	\end{align*}
+	Solve $h' + 2h = g$:
+	\begin{gather*}
+		(e^{2x}h)' = e^{2x}g \\
+		e^{2x}h = \int_0^x e^{2y} g(y) \, dy + C \\
+		h(x) = e^{-2x} \left( \int_0^x e^{2y} g(y) \, dy + C \right).
+	\end{gather*}
+	The boundary condition $h(0) = h(1)$ gives a single $C$, namely $C = \frac{1}{e^2 - 1} \int_0^1 e^{2y} g(y) \, dy$ (and then $h'(0) = h'(1)$ follows from $h' = g - 2h$), so $DP(1)$ has a unique inverse; it is invertible.
+	So by the IFT, $f' + f^2 = g$ has a unique solution $f$ near $1$ for every $g$ sufficiently close to $1$.
+\end{ex}
+
+\noindent (Cf.\ Petersen, \emph{Riemannian Geometry}, reading course.)
+
+\begin{rmk}
+	If $f : X \to Y$ is an isomorphism of normed spaces (bounded with bounded inverse) and $X$ is Banach, then $Y$ is Banach.
+	(Some hypothesis like this is needed: e.g.\ the inclusion $\ell^1 \hookrightarrow \ell^2$ is a bounded injection from a Banach space onto $\ell^1$ with the $\ell^2$ norm, which is not complete.)
+\end{rmk}
+
+\section{The Sard--Smale theorem}
+
+\begin{thm}[Sard]
+	Let $f : U \subseteq \R^n \to \R^m$ be $C^k$, $k > \max\lbrace n - m, 0 \rbrace$.
+	Then the set of critical values of $f$ has measure zero in $\R^m$.
+\end{thm}
+
+\noindent Reminder: $\operatorname{Crit}(f) = \lbrace x \in \R^n : Df(x) : \R^n \to \R^m \text{ is not surjective} \rbrace$, and the set of critical values is $f(\operatorname{Crit}(f))$.
+
+\begin{defn}
+	Let $X$ be a topological space.
+	A subset $A \subseteq X$ is \underline{meager} if $A \subseteq \bigcup_{n=1}^\infty F_n$, where each $F_n$ is closed and $\mathring{F}_n = \emptyset$.
+\end{defn}
+
+\begin{defn}
+	If $f : U \subseteq X \to Y$ is $C^1$, we say $f$ is \underline{nonlinear Fredholm} if $Df(x) : X \to Y$ is Fredholm for all $x \in U$.
+	If $U$ is connected, then $\operatorname{ind}(f) = \operatorname{ind}(Df(x))$ at any $x \in U$ (well-defined since the index is locally constant and $Df$ is continuous).
+\end{defn}
+
+\begin{thm}[Sard--Smale]
+	Let $f : U \subseteq X \to Y$ be $C^k$ and nonlinear Fredholm, $X$ a separable Banach space, $Y$ Banach, and $k > \max\lbrace \operatorname{ind}(f), 0 \rbrace$.
+	Then the set of critical values of $f$ is meager.
+\end{thm}
+\begin{proof}
+	It suffices to prove that every $x \in U$ has a neighborhood $W_x \subseteq U$ such that $f(W_x \cap \operatorname{Crit}(f)) \subseteq F$, for some closed set $F$ with $\mathring{F} = \emptyset$.
+	This is because $X$ is separable and metrizable, hence Lindel\"of, so countably many $W_x$ cover $U$.
+
+	Fix $p_0 \in U$ and work on a neighborhood of $p_0$.
+	Let $T = Df(p_0)$, so $\dim \ker(T) < \infty$ and $Y = \Im(T) \oplus Y_1$ with $\dim Y_1 < \infty$.
+	Write
+	\begin{equation*}
+		Df(p_0) : X_1 \oplus \ker(T) \to \Im(T) \oplus Y_1,
+	\end{equation*}
+	and $f(x,k) = (a(x,k), b(x,k))$, where $a : X_1 \oplus \ker(T) \to \Im(T)$ and $b : X_1 \oplus \ker(T) \to Y_1$.
+	\textbf{Note: }
+	\begin{equation*}
+		Df(p_0) = \begin{bmatrix} T|_{X_1} & 0 \\ 0 & 0 \end{bmatrix}, \qquad
+		Df(p) = \begin{bmatrix} \partial_x a(p) & \partial_k a(p) \\ \partial_x b(p) & \partial_k b(p) \end{bmatrix}.
+	\end{equation*}
+	For $p$ close to $p_0$, $\partial_x a(p) : X_1 \to \Im(T)$ is invertible (since $\partial_x a(p_0) = T|_{X_1}$ is, $Df$ is continuous, and invertible operators form an open set).
+	Define
+	\begin{equation*}
+		\Phi(x,k) = (a(x,k), k), \qquad
+		\begin{tikzcd}
+			X_1 \oplus \ker(T) \arrow[r, "f"] \arrow[d, "\Phi"'] & \Im(T) \oplus Y_1 \\
+			\Im(T) \oplus \ker(T) \arrow[ru, "f \circ \Phi^{-1}"'] &
+		\end{tikzcd}
+	\end{equation*}
+
+	\textbf{Claim: } $\Phi$ is a locally invertible map.
+	\begin{equation*}
+		D\Phi(p_0) = \begin{bmatrix} \partial_x a(p_0) & \partial_k a(p_0) \\ 0 & 1_{\ker(T)} \end{bmatrix},
+	\end{equation*}
+	which is invertible since $\partial_x a(p_0) = T|_{X_1}$ and $1_{\ker(T)}$ are.
+	By the IFT, $\Phi$ is locally invertible and $C^k$.
+	Let
+	\begin{equation*}
+		g(r,k) = f \circ \Phi^{-1}(r,k) = (r, \eta(r,k)).
+	\end{equation*}
+	Since $\Phi$ is a local $C^k$ diffeomorphism, it suffices to study the critical values of $g$.
+	What is $\operatorname{Crit}(g)$?
+	\begin{equation*}
+		Dg(r,k) = \begin{bmatrix} 1 & 0 \\ \partial_r \eta(r,k) & \partial_k \eta(r,k) \end{bmatrix},
+	\end{equation*}
+	which is surjective iff $\partial_k \eta(r,k)$ is, so
+	\begin{equation*}
+		\operatorname{Crit}(g) = \bigcup_r \lbrace r \rbrace \times \operatorname{Crit}(\eta(r, -)).
+	\end{equation*}
+
+	Suppose that $g(\operatorname{Crit}(g))$ contains an open set.
+	Since $g$ is fiber-preserving (it doesn't change $r$), some slice $\lbrace r_0 \rbrace \times Y_1$ contains an open set (of the slice) consisting entirely of critical values of $\eta(r_0, -)$, where
+	\begin{equation*}
+		\eta(r_0, -) : \underbrace{\ker(T)}_{\cong \R^n} \xrightarrow{C^k} \underbrace{Y_1}_{\cong \R^m}
+	\end{equation*}
+	with $n - m = \operatorname{ind}(f)$ and $k > \max\lbrace n - m, 0 \rbrace$.
+	This contradicts Sard's theorem, since a nonempty open set has positive measure.
+
+	It remains to find a closed set.
+	Choose a neighborhood $\bar{B} \times \bar{D} \subseteq \Im(T) \oplus \ker(T)$ containing $(r_0, k_0)$, where $\Phi(p_0) = (r_0, k_0)$, $\bar{B}$ and $\bar{D}$ are closed balls (small enough that the above applies), and $\bar{D}$ is compact (as $\dim \ker(T) < \infty$).
+	Suppose $g(r_n, k_n) \to (z, w)$, where $(r_n, k_n) \in \bar{B} \times \bar{D}$ is critical.
+
+	\textbf{Note: } $g(r_n, k_n) = (r_n, \eta(r_n, k_n)) \implies r_n \to z$.
+	$\lbrace k_n \rbrace$ lives in $\bar{D}$, which is compact, so WLOG $k_n \to k$.
+	Therefore $(r_n, k_n) \to (z, k)$, and $(z,w) = g(z,k)$ by continuity.
+	If $(z, k)$ were not critical for $g$, then $Dg$ would be surjective on a neighborhood of $(z, k)$ (surjectivity of $\partial_k \eta$ onto the finite-dimensional $Y_1$ is an open condition), contradicting that the $(r_n, k_n)$ are critical.
+	Therefore $(z, w) = g(z, k)$ is a critical value.
+	So $F = g(\operatorname{Crit}(g) \cap (\bar{B} \times \bar{D}))$ is closed with empty interior.
+\end{proof}
+
+\noindent There are hundreds if not thousands of applications of this.
+The paper from Smale (``An infinite dimensional version of Sard's theorem,'' \emph{Amer.\ J.\ Math.}\ 87, 1965) is recommended reading.
+It's short.
+
+\subsection*{For the final}
+
+A couple of problems on Midterm 2 material, one on [illegible], one on differentiability (finding derivatives), one on compact operators.
+Mostly study examples from class and homework.
+
 \end{document}
