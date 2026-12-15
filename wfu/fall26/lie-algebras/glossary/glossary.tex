@@ -16,6 +16,8 @@
 \renewcommand{\thesubsection}{\arabic{section}}
 \newcommand{\gl}{\mathfrak{gl}}
 \renewcommand{\sl}{\mathfrak{sl}}
+\newcommand{\so}{\mathfrak{so}}
+\renewcommand{\sp}{\mathfrak{sp}}
 \DeclareMathOperator{\ad}{ad}
 \DeclareMathOperator{\im}{im}
 
@@ -252,10 +254,172 @@
   $L$ is said to be \textit{solvable} if for some $m \geq 1$ we have $L^{(m)} = 0$.
 \end{def-entry}
 
-\begin{def-entry}[solvable]{Solvable Lie Algebra}
-  $L$ is said to be \textit{solvable} if for some $m \geq 1$ we have $L^{(m)}= 0$.
+\begin{def-entry}[radical]{Radical}
+  The \textit{radical} of $L$ is the largest solvable ideal of $L$.
 \end{def-entry}
 
+\begin{def-entry}[semisimple]{Semisimple Lie Algebra}
+  $L$ is \textit{semisimple} if it has no nonzero solvable ideals.
+\end{def-entry}
+
+\begin{def-entry}[lower-central-series]{Lower Central Series}
+  The \textit{lower central series} of $L$ is the series with terms \begin{equation*}
+    L^1 = L' \text{ and } L^k = [L, L^{k-1}] \text{ for $k \geq 2$ }.
+  \end{equation*}
+\end{def-entry}
+
+\begin{def-entry}[nilpotent]{Nilpotent Lie Algebra}
+  $L$ is \textit{nilpotent} if for some $m \geq 1$ we have $L^m = 0$.
+\end{def-entry}
+
+\begin{def-entry}[simple]{Simple Lie Algebra}
+  $L$ is \textit{simple} if it has no ideals other than $0$ and $L$ and it is not abelian.
+\end{def-entry}
+
+\begin{def-entry}[classical-lie-algebras]{Classical Lie Algebras}
+  The \textit{classical Lie algebras} are $\sl(n, \mathbb{C})$, $\so(n, \mathbb{C})$, and $\sp(2n, \mathbb{C})$.
+\end{def-entry}
+
+\begin{def-entry}[weight]{Weight}
+  A \textit{weight} for a Lie subalgebra $A$ of $\gl(V)$ is a linear map $\lambda: A \to F$ such that \begin{equation*}
+    V_\lambda \coloneq \lbrace v \in V : a(v) = \lambda(a)v \text{ for all } a \in A \rbrace
+  \end{equation*}
+  is a nonzero subspace of $V$.
+\end{def-entry}
+
+\begin{def-entry}[weight-space]{Weight Space}
+  The \textit{weight space} for a weight $\lambda$ is the space $V_\lambda$ from the definition of \entrylink{weight}.
+\end{def-entry}
+
+\begin{def-entry}[representation]{Representation}
+  If $L$ is a Lie algebra over a field $F$, a \textit{representation} of $L$ is a Lie algebra homomorphism \begin{equation*}
+    \varphi: L \to \gl(V)
+  \end{equation*}
+  where $V$ is a finite-dimensional vector space over $F$.
+\end{def-entry}
+
+\begin{def-entry}[lie-module]{Lie Module}
+  A \textit{Lie module} for $L$ (a Lie algebra over $F$) is a finite-dimensional $F$-vector space $V$ together with a map \begin{equation*}
+    L \times V \to V \hspace{0.5em} (x,v) \mapsto x \cdot v
+  \end{equation*}
+  satisfying \begin{align*}
+    (\lambda x + \mu y) \cdot v & = \lambda(x\cdot v) + \mu(y \cdot v), \\
+    x \cdot (\lambda v + \mu w) & = \lambda(x \cdot v) + \mu(x \cdot w), \\
+    [x,y] \cdot v & = x \cdot (y \cdot v) - y \cdot (x \cdot v)
+  \end{align*}
+\end{def-entry}
+
+\begin{def-entry}[irreducible-lie-module]{Irreducible Lie Module}
+  The Lie module $V$ is said to be \textit{irreducible}, or \textit{simple}, if it is nonzero and it has no submodules other than $\lbrace 0 \rbrace$ and $V$.
+\end{def-entry}
+
+\begin{def-entry}[completely-reducible-lie-module]{Completely Reducible Lie Module}
+  The $L$-module $V$ is \textit{completely reducible} if it can be written as a direct sum of irreducible $L$-modules.
+\end{def-entry}
+
+\begin{def-entry}[l-module-homomorphism]{L-module Homomorphism}
+  An $L$-module homomorphism or \textit{Lie homomorphism} from $V$ to $W$ is a linear map $\theta : V \to W$ such that \begin{equation*}
+    \theta(x \cdot v) = x \cdot \theta(v) \text{ for all $v \in V$ and $x \in L$}.
+  \end{equation*}
+\end{def-entry}
+
+\begin{def-entry}[jordan-decomposition]{Jordan Decomposition}
+  The \textit{Jordan decomposition} of $x \in V$ is a unique expression of $x$ as a sum $x = d + n$ where $d : V \to V$ is diagonalizable and $n : V \to V$ is nilpotent.
+\end{def-entry}
+
+\begin{def-entry}[killing-form]{Killing Form}
+  The \textit{Killing form} on a complex Lie algebra $L$ is the symmetric bilinear form defined by \begin{equation*}
+    \kappa(x, y) \coloneq \mathrm{tr}(\ad x \circ \ad y) \hspace{0.5em} \textit{for $x, y \in L$}.
+  \end{equation*}
+\end{def-entry}
+
+\begin{def-entry}[perpendicular-space]{Perpendicular Space}
+  If $S$ is a subset of a vector space $V$ and $\beta$ is a symmetric bilinear form on $V$, then \begin{equation*}
+    S^\perp = \lbrace x \in V : \beta(x, s) = 0 \text{ for all } s \in S\rbrace.
+  \end{equation*}
+\end{def-entry}
+
+\begin{def-entry}[non-degenerate-form]{Non-degenerate Form}
+  A symmetric bilinear form $\beta$ on a vector space $V$ is \textit{non-degenerate} if $V^\perp = 0$.
+\end{def-entry}
+
+\begin{def-entry}[root-system]{Root System}
+  A subset $R$ of a real inner product space $E$ is a \textit{root system} if it satisfies the following axioms: \begin{align*}
+    &\text{(R1) $R$ is finite, it spans $E$, and it does not contain $0$,} \\
+    &\text{(R2) If $\alpha \in R$, then the only scalar multiples of $\alpha$ in $R$ are $\pm \alpha$,} \\
+    &\text{(R3) If $\alpha \in R$, then the reflection $s_\alpha$ permutes the elements of $R$,} \\
+    &\text{(R4) If $\alpha, \beta \in R$, then $\langle \beta, \alpha \rangle \in \mathbb{Z}$.}
+  \end{align*}
+  The elements of $R$ are called \textit{roots}.
+\end{def-entry}
+
+\begin{def-entry}[irreducible-root-system]{Irreducible Root System}
+  The root system $R$ is \textit{irreducible} if $R$ cannot be expressed as a disjoint union of two nonempty subsets $R_1\cup R_2$ such that $(\alpha, \beta) = 0$ for $\alpha \in R_1$ and $\beta \in R_2$.
+\end{def-entry}
+
+\begin{def-entry}[base-root-system]{Base for a Root System}
+  A subset $B$ of a root system $R$ is a \textit{base} for $R$ if \begin{align*}
+    \text{(B1)}&\text{$B$ is a vector space basis for $E$,} \\
+    \text{(B2)}&\text{Every $\beta \in R$ can be written as $\beta = \sum_{\alpha \in B} k_\alpha \alpha$ with $k_\alpha \in \mathbb{Z},$ where all the nonzero} \\
+     &\text{coefficients $k_\alpha$ have the same sign.}
+  \end{align*}
+\end{def-entry}
+
+\begin{def-entry}[weyl-group]{Weyl Group of a Root System}
+  The \textit{Weyl group} of a root system $R$ is the group generated by the reflections $s_r$ for each $r \in R$.
+\end{def-entry}
+
+\begin{def-entry}[cartan-matrix]{Cartan Matrix}
+  The \textit{Cartan matrix} of a root system $R$ is defined to be the $\ell \times \ell$ matrix with $ij$-th entry $\langle \alpha_i,\alpha_j\rangle$.
+\end{def-entry}
+
+\begin{def-entry}[dynkin-diagram]{Dynkin Diagram}
+  The \textit{Dynkin diagram} of a root system $R$ is the graph whose vertices are labelled by the simple roots of $R$ (elements of a base), and between the vertices are $d_{\alpha\beta}$ edges, where \begin{equation*}
+    d_{\alpha\beta} \coloneq \langle \alpha,\beta \rangle\langle \beta,\alpha \rangle \in \lbrace 0, 1, 2, 3 \rbrace.
+  \end{equation*}
+  If $d_{\alpha\beta} > 1$, which happens whenever $\alpha$ and $\beta$ have different lengths and are not orthogonal, the edges are oriented from the longer root to the shorter root.
+\end{def-entry}
+
+\begin{def-entry}[coxeter-graph]{Coxeter Graph}
+  The Coxeter graph of a root system $R$ is the undirected version of the \entrylink{dynkin-diagram} of $R$.
+\end{def-entry}
+
+\begin{def-entry}[root-system-isomorphism]{Isomorphism of Root Systems}
+  An isomorphism between root systems $R$ and $R'$ of inner product spaces $E$ and $E'$ is a vector space isomorphism $\varphi : E \to E'$ such that \begin{enumerate}[label=(\alph*)]
+    \item $\varphi(R) = R'$, and
+    \item for any two roots $\alpha, \beta \in R$, $\langle \alpha, \beta \rangle = \langle \varphi(\alpha), \varphi(\beta) \rangle$.
+  \end{enumerate}
+\end{def-entry}
+
+\begin{thm-entry}{Finiteness Lemma}
+  Suppose that $R$ is a root system in the real inner product space $E$.
+  Let $\alpha, \beta \in R$ with $\beta \neq \pm \alpha$.
+  Then \begin{equation*}
+    \langle \alpha, \beta \rangle \langle\beta,\alpha\rangle \in \lbrace 0, 1, 2, 3 \rbrace.
+  \end{equation*}
+\end{thm-entry}
+
+\begin{thm-entry}{Cartan's First Criterion}
+  The complex Lie algebra $L$ is solvable if and only if $\kappa(x,y) = 0$ for all $x \in L$ and $y \in L'$.
+\end{thm-entry}
+
+\begin{thm-entry}{Cartan's Second Criterion}
+  The complex Lie algebra $L$ is semisimple if and only if the Killing form $\kappa$ of $L$ is non-degenerate.
+\end{thm-entry}
+
+\begin{thm-entry}{Weyl's Theorem}
+  Let $L$ be a complex semisimple Lie algebra.
+  Every finite-dimensional representation of $L$ is completely reducible.
+\end{thm-entry}
+
+\begin{thm-entry}{Engel's Theorem}
+  For a vector space $V$, if $L$ is a Lie subalgebra of $\gl(V)$ such that every element of $L$ is a nilpotent linear transformation of $V$.
+  Then there is a basis of $V$ in which every element of $L$ is represented by a strictly upper triangular matrix.
+\end{thm-entry}
+
+\begin{thm-entry}{Lie's Theorem}
+  If $L$ is a solvable Lie subalgebra of $\gl(V)$, there is a basis of $V$ in which every element of $L$ is represented by an upper triangular matrix.
+\end{thm-entry}
 
 \begin{thm-entry}{Correspondence between ideals}
     There is a one-to-one correspondence between ideals of $L/I$ an ideals of $L$ containing $I$.
