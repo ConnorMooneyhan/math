@@ -152,6 +152,10 @@
 \end{ex}
 \begin{proof}
 	If $U_1 = U_2 = \cdots = U_n$, then $\bigcup_{i=1}^n U_i = U_1$ which is a subspace, so we should specify that at least two of the $U_i$ ought to be distinct (though not disjoint because they all contain $0$) for the statement to hold.
+  Let $V_1, \dots, V_m$ be the collection of distinct sets in $\lbrace U_i \rbrace$.
+  Since each $V_i$ has the same dimension, $\bigcup V_i$ must have strictly greater dimension, assuming it is a subspace.
+  Choose $x \in V_1 \setminus V_2$ and $y \in V_2 \setminus V_1$.
+  Then $ax + by$ is in the smallest subspace containing $V_1$ and $V_2$ for nonzero scalars $a$ and $b$, but it is not in the union of $V_1$ and $V_2$ since $ax + by - by = ax$ would have to be in $V_2$ by vector space properties, and then we would have $x \in V_2$ by scaling.
 \end{proof}
 
 \begin{ex}

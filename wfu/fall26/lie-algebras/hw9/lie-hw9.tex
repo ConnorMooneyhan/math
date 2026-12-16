@@ -53,28 +53,48 @@
 \begin{ex}\
 	\begin{enumerate}[label=(\roman*)]
 		\item Compute the Killing form of $\sl(2, \mathbb{C})$.
-		This is a symmetric bilinear form on a 3-dimensional vector space, so you should expect it to be described by a symmetric $3 \times 3$ matrix.
-		Check that the Killing form is non-degenerate.
+		      This is a symmetric bilinear form on a 3-dimensional vector space, so you should expect it to be described by a symmetric $3 \times 3$ matrix.
+		      Check that the Killing form is non-degenerate.
 		\item Is the Killing form of $\gl(2, \mathbb{C})$ non-degenerate?
 	\end{enumerate}
 \end{ex}
 \begin{proof}\
 	\begin{enumerate}[label=(\roman*)]
-    \item Recall that $[e, h] = -2e$, $[f, h] = 2f$, and $[e, f] = h$.
-      We write the matrices for $\ad_e$, $\ad_f$, and $\ad_h$ as follows: \begin{align*}
-        \ad_e & = \begin{pmatrix}0 & 0 & -2 \\ 0 & 0 & 0 \\ 0 & 1 & 0\end{pmatrix} \\
-        \ad_f & = \begin{pmatrix}0 & 0 & 0 \\ 0 & 0 & 2 \\ -1 & 0 & 0\end{pmatrix} \\
-        \ad_h & = \begin{pmatrix}2 & 0 & 0 \\ 0 & -2 & 0 \\ 0 & 0 & 0\end{pmatrix}.
-      \end{align*}
-      Then we get \begin{align*}
-        \kappa(e, f) & = \tr(\ad_e\circ\ad_f) = \tr\begin{pmatrix}2 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 2\end{pmatrix} = 4\\
-        \kappa(e, h) & = \tr(\ad_e\circ\ad_h) = \tr\begin{pmatrix}0 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & -2 & 0\end{pmatrix} = 0\\
-        \kappa(f, h) & = \tr(\ad_f\circ\ad_h) = \tr\begin{pmatrix}0 & 0 & 0 \\ 0 & 0 & 0 \\ -2 & 0 & 0\end{pmatrix} = 0\\
-        \kappa(e, e) & = \tr(\ad_e\circ\ad_e) = \tr\begin{pmatrix}0 & -2 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0\end{pmatrix} = 0\\
-        \kappa(f, f) & = \tr(\ad_f\circ\ad_f) = \tr\begin{pmatrix}0 & 0 & 0 \\ -2 & 0 & 0 \\ 0 & 0 & 0\end{pmatrix} = 0\\
-        \kappa(h, h) & = \tr(\ad_h\circ\ad_h) = \tr\begin{pmatrix}4 & 0 & 0 \\ 0 & 4 & 0 \\ 0 & 0 & 0\end{pmatrix} = 8
-      \end{align*}
-		\item
+		\item Recall that $[e, h] = -2e$, $[f, h] = 2f$, and $[e, f] = h$.
+		      We write the matrices for $\ad_e$, $\ad_f$, and $\ad_h$ as follows: \begin{align*}
+			      \ad_e & = \begin{pmatrix}0 & 0 & -2 \\ 0 & 0 & 0 \\ 0 & 1 & 0\end{pmatrix}  \\
+			      \ad_f & = \begin{pmatrix}0 & 0 & 0 \\ 0 & 0 & 2 \\ -1 & 0 & 0\end{pmatrix}  \\
+			      \ad_h & = \begin{pmatrix}2 & 0 & 0 \\ 0 & -2 & 0 \\ 0 & 0 & 0\end{pmatrix}.
+		      \end{align*}
+		      Then we get, with the basis $e, f, h$, \begin{align*}
+			      \kappa(e, f) & = \tr(\ad_e\circ\ad_f) = \tr\begin{pmatrix}2 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 2\end{pmatrix} = 4  \\
+			      \kappa(e, h) & = \tr(\ad_e\circ\ad_h) = \tr\begin{pmatrix}0 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & -2 & 0\end{pmatrix} = 0 \\
+			      \kappa(f, h) & = \tr(\ad_f\circ\ad_h) = \tr\begin{pmatrix}0 & 0 & 0 \\ 0 & 0 & 0 \\ -2 & 0 & 0\end{pmatrix} = 0 \\
+			      \kappa(e, e) & = \tr(\ad_e\circ\ad_e) = \tr\begin{pmatrix}0 & -2 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0\end{pmatrix} = 0 \\
+			      \kappa(f, f) & = \tr(\ad_f\circ\ad_f) = \tr\begin{pmatrix}0 & 0 & 0 \\ -2 & 0 & 0 \\ 0 & 0 & 0\end{pmatrix} = 0 \\
+			      \kappa(h, h) & = \tr(\ad_h\circ\ad_h) = \tr\begin{pmatrix}4 & 0 & 0 \\ 0 & 4 & 0 \\ 0 & 0 & 0\end{pmatrix} = 8.
+		      \end{align*}
+		      If there is a $v = ae + bf + ch \in \sl(2, \mathbb{C})$ such that $\kappa(v, x) = 0$ for all $x \in \sl(2, \mathbb{C})$, then \begin{align*}
+			      0 = \kappa(v, e) & = 4b   \\
+			      0 = \kappa(v, f) & = 4a   \\
+			      0 = \kappa(v, h) & = 8c ,
+		      \end{align*}
+		      so $a = b = c = 0$, so $v = 0$.
+		      Thus $\kappa$ is non-degenerate.
+
+          Writing $\kappa$ as a matrix: \begin{equation*}
+            \kappa = \begin{pmatrix}
+              0 & 4 & 0 \\ 4 & 0 & 0 \\ 0 & 0 & 8.
+            \end{pmatrix}.
+          \end{equation*}
+		\item No.
+		      Let $I$ be the identity matrix.
+          Then for any $x \in \gl(2, \mathbb{C})$, since $\ad_I(\ad_x(y)) = [I, [x, y]] = [x, y] - [x, y] = 0$ for all $y$, \begin{align*}
+			      \kappa(I, x) & = \tr(\ad_I \circ \ad_x) \\
+                         & = \tr(0) \\
+                         & = 0.
+		      \end{align*}
+          Thus $I \in L^\perp$.
 	\end{enumerate}
 \end{proof}
 
@@ -84,14 +104,21 @@
 	Does the converse hold?
 \end{ex}
 \begin{proof}
-  Since $L$ is nilpotent, $L^k = 0$ for some $k$.
-  Note that given any $x, y \in L$,  $(\ad_x\circ\ad_y)(L) \subseteq L^{2}$, and likewise $(\ad_x\circ\ad_y)^n \subseteq L^{2n}$ for all $n$, so $(\ad_x\circ\ad_y)^\mathrm{ceil}(k/2) \subset L^k = 0$.
-  Thus $\ad_x\circ\ad_y$ is nilpotent, and nilpotent maps have trace zero, so \begin{equation*}
-    \kappa(x, y) = \tr(\ad_x\circ\ad_y) = 0
-  \end{equation*}
-  for all $x, y \in L$.
+	Since $L$ is nilpotent, $L^k = 0$ for some $k$.
+	Note that given any $x, y \in L$,  $(\ad_x\circ\ad_y)(L) \subseteq L^{2}$, and likewise $(\ad_x\circ\ad_y)^n \subseteq L^{2n}$ for all $n$, so $(\ad_x\circ\ad_y)^{\lceil k/2 \rceil} \subset L^k = 0$.
+	Thus $\ad_x\circ\ad_y$ is nilpotent, and nilpotent maps have trace zero, so \begin{equation*}
+		\kappa(x, y) = \tr(\ad_x\circ\ad_y) = 0
+	\end{equation*}
+	for all $x, y \in L$.
 
-  The converse is not true.
+  The converse does not hold.
+  Since exercise 9.6 wasn't assigned but it was referenced in the statement of this problem, I felt it was appropriate to look at the solution for 9.6 presented in Appendix E.
+  Let $L$ be the 3-dimensional Lie algebra from section 3.2.3, which has a basis $x, y, z$ such that $L' = \mathrm{span}\lbrace y, z \rbrace$ and the action of $\ad x$ on $L'$ is represented by the matrix \begin{equation*}
+    \begin{pmatrix}1 & 0 \\ 0 & \lambda\end{pmatrix}
+  \end{equation*}
+  for some $\lambda \in \mathbb{C}$.
+  We find that the Killing form is zero for all pairs of basis vectors except $\kappa(x, x) = 1 + \lambda^2$.
+  Thus if we choose $\lambda = i$, we get an identically zero Killing form on $L$ even though $L$ is not nilpotent (since $[x, y] = y$, so $y \in L^k$ for every $k$).
 \end{proof}
 
 \begin{ex}
@@ -103,10 +130,18 @@
 	Instead, use this equation to prove that if $n \geq 2$, then $\sl(n, \mathbb{C})$ is semisimple.
 \end{ex}
 \begin{proof}
-  Given $a, b \in \sl(n, \mathbb{C})$, since $\sl(n, \mathbb{C})$ is an ideal of $\gl(n, \mathbb{C})$, we can use the formula above to get \begin{equation*}
-    \kappa(a, b) = 2n \tr(ab) - 2(\tr(a))(\tr(b)) = 2n\tr(ab)
-  \end{equation*}
-  since $\tr(a) = \tr(b) = 0$ in $\sl(n, \mathbb{C})$.
+	Given $a, b \in \sl(n, \mathbb{C})$, since $\sl(n, \mathbb{C})$ is an ideal of $\gl(n, \mathbb{C})$, we can use the formula above to get \begin{equation*}
+		\kappa(a, b) = 2n \tr(ab) - 2(\tr(a))(\tr(b)) = 2n\tr(ab)
+	\end{equation*}
+	since $\tr(a) = \tr(b) = 0$ in $\sl(n, \mathbb{C})$.
+
+  Now we need to show that given any nonzero $a \in \sl(n, \mathbb{C})$, there is a $b \in \sl(n, \mathbb{C})$ such that $\tr(ab) \neq 0$.
+  If $a$ has an off-diagonal entry $a_{ij}$ where $i \neq j$, then choosing $b = e_{ji}$ makes it so that $ab$ has exactly one nonzero entry along its diagonal: $a_{ij}$.
+  Thus $\tr(ab) = a_{ij} \neq 0$.
+  If $a$ is diagonal, then since it's nonzero, there must be at least two nonzero entries $a_{ii}$ and $a_{jj}$.
+  In fact, we must be able to choose $i$ and $j$ such that $a_{ii} \neq a_{jj}$, since if all the diagonal entries were equal, trace zero forces all the entries to be zero.
+  Then $\tr(a(e_{ii} - a_{jj})) = a_{ii} - a_{jj} \neq 0$.
+  Thus the Killing form is non-degenerate, so $\sl(n, \mathbb{C})$ is semisimple.
 \end{proof}
 
 \begin{ex}
